@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bejeweled", "While [creature] is on the field, lining up three gems of the same colour will remove those gems from the field. Any creatures which opposed those gems will be removed as well, and the opponent will take damage directly equal to their combined attack power. ",
                       typeof(Bejeweled),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: false,

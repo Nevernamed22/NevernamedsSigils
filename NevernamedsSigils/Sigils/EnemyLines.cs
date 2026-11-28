@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Enemy Lines", "When [creature] attacks, it will target all opponent slots that it is NOT directly opposing.",
                       typeof(EnemyLines),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,

@@ -1,5 +1,6 @@
 ﻿using APIPlugin;
 using DiskCardGame;
+using InscryptionAPI.Card;
 using Pixelplacement;
 using System;
 using System.Collections;
@@ -9,19 +10,20 @@ using UnityEngine;
 
 namespace NevernamedsSigils
 {
-    public class BillowingBond : Conduit
+    public class BillowingBond : AbilityBehaviour
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Billowing Bond", "Creatures within a bond completed by [creature] gain the power of flight at the start of each turn.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Billowing Bond", "Creatures that are a part of a bond containing [creature] will gain flight at the start of each turn.",
                       typeof(BillowingBond),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: false,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Conduits/billowingbond.png"),
-                      pixelTex: null,
-                      isConduit: true);
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/Bonds/billowingbond_pixel.png")
+                      )
+                .SetExtendedProperty("BondSigilPower", "1");
 
             BillowingBond.ability = newSigil.ability;
         }
@@ -40,13 +42,15 @@ namespace NevernamedsSigils
         }
         public override IEnumerator OnUpkeep(bool playerUpkeep)
         {
+            List<PlayableCard> bondedCards = CardTools.GetActiveBonds(base.Card.OpponentCard);
+
             bool successfulTriggerShown = false;
-            List<CardSlot> slots = base.Card.OpponentCard ? Singleton<BoardManager>.Instance.OpponentSlotsCopy : Singleton<BoardManager>.Instance.PlayerSlotsCopy;
-            foreach (CardSlot slot in slots)
+
+            if (bondedCards.Count > 1)
             {
-                if (Singleton<ConduitCircuitManager>.Instance.GetConduitsForSlot(slot).Contains(base.Card))
+                foreach (PlayableCard card in bondedCards)
                 {
-                    if (slot.Card != null && !slot.Card.HasAbility(Ability.Flying))
+                    if (card != null && !card.HasAbility(Ability.Flying))
                     {
                         Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
                         yield return new WaitForSeconds(0.05f);
@@ -59,15 +63,20 @@ namespace NevernamedsSigils
                         CardModificationInfo cardModificationInfo = new CardModificationInfo(Ability.Flying);
                         cardModificationInfo.singletonId = "billowing_bond";
                         cardModificationInfo.RemoveOnUpkeep = true;
-                        slot.Card.Status.hiddenAbilities.Add(Ability.Flying);
-                        slot.Card.AddTemporaryMod(cardModificationInfo);
-                        Vector3 position = slot.Card.transform.position;
-                        Tween.Position(slot.Card.transform, position + Vector3.up * 0.5f, 0.1f, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
-                        Tween.Position(slot.Card.transform, position, 1f, 0.1f, Tween.EaseInOut, Tween.LoopType.None, null, null, true);
+                        if (Tools.GetActAsInt() != 2) card.Status.hiddenAbilities.Add(Ability.Flying);
+                        card.AddTemporaryMod(cardModificationInfo);
+
+                        if (Tools.GetActAsInt() != 2)
+                        {
+                            Vector3 position = card.transform.position;
+                            Tween.Position(card.transform, position + Vector3.up * 0.5f, 0.1f, 0f, Tween.EaseOut, Tween.LoopType.None, null, null, true);
+                            Tween.Position(card.transform, position, 1f, 0.1f, Tween.EaseInOut, Tween.LoopType.None, null, null, true);
+                        }
+                        else { card.Anim.LightNegationEffect(); }
                     }
                 }
+                yield return new WaitForSeconds(0.2f);
             }
-            yield return new WaitForSeconds(0.2f);
             yield break;
         }
 

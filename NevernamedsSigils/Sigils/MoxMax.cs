@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Mox Max", "[creature] cannot be played unless two cards which grant its respective mox cost colour are present on the owners side of the board.",
                       typeof(MoxMax),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: -3,
                       stackable: false,
                       opponentUsable: false,

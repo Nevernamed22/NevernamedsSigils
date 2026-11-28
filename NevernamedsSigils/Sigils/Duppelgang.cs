@@ -17,7 +17,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Duppelgang", "When [creature] is played, draw copies of cards adjacent to it from your deck to your hand.",
                       typeof(Duppelgang),
-                      categories: new List<AbilityMetaCategory> {  },
+                      categories: new List<AbilityMetaCategory> {  AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,

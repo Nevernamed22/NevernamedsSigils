@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Healer", "At the end of the owner's turn, [creature]s owner may choose a creature they control. That creature gains 1 health.",
                       typeof(Healer),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: true,

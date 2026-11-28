@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Recharge", "When [creature] is played, it's owner regains 1 energy. Does not affect the current energy maximum.",
                       typeof(Recharge),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook },
                       powerLevel: 1,
                       stackable: true,
                       opponentUsable: false,

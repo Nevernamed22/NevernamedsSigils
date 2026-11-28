@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bombjuration", "When [creature] is played, it's owner may choose an empty slot on either side of the board. A magic bomb is created in the chosen slot.",
                       typeof(Bombjuration),
-                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: true,
@@ -44,7 +44,7 @@ namespace NevernamedsSigils
             if (target == null) { target = Tools.GetActAsInt() == 3 ? Tools.act3holotarget : Tools.act1holotarget; }
             if (base.Card.OpponentCard)
             {
-                PlayableCard strongest = Tools.GetStrongestCardOnBoard(true);
+                PlayableCard strongest = CardTools.GetStrongestCardOnBoard(true);
                 CardSlot slot = strongest != null ? strongest.Slot : Tools.SeededRandomElement(Singleton<BoardManager>.Instance.playerSlots);
                 if (Tools.GetActAsInt() != 2)
                 {

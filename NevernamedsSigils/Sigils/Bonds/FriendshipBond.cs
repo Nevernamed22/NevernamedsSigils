@@ -1,5 +1,6 @@
 ﻿using APIPlugin;
 using DiskCardGame;
+using InscryptionAPI.Card;
 using Pixelplacement;
 using System;
 using System.Collections;
@@ -9,19 +10,20 @@ using UnityEngine;
 
 namespace NevernamedsSigils
 {
-    public class FriendshipBond : Conduit
+    public class FriendshipBond : AbilityBehaviour
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Friendship Bond", "Empty spaces within a bond completed by [creature] spawn Squirrels at the end of the owner's turn.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Friendship Bond", "If [creature] is part of a completed bond, fill all empty spaces on the same side of the board with squirrels at the end of turn.",
                       typeof(FriendshipBond),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: false,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Conduits/friendshipbond.png"),
-                      pixelTex: null,
-                      isConduit: true);
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/Bonds/friendshipbond_pixel.png")
+                      )
+                .SetExtendedProperty("BondSigilPower", "1");
 
             FriendshipBond.ability = newSigil.ability;
         }
@@ -40,11 +42,12 @@ namespace NevernamedsSigils
         }
         public override IEnumerator OnTurnEnd(bool playerTurnEnd)
         {
-            bool successfulTriggerShown = false;
-            List<CardSlot> slots = base.Card.OpponentCard ? Singleton<BoardManager>.Instance.OpponentSlotsCopy : Singleton<BoardManager>.Instance.PlayerSlotsCopy;
-            foreach (CardSlot slot in slots)
+            List<PlayableCard> bondedCards = CardTools.GetActiveBonds(base.Card.OpponentCard);
+            if (bondedCards.Count > 1)
             {
-                if (Singleton<ConduitCircuitManager>.Instance.GetConduitsForSlot(slot).Contains(base.Card))
+                List<CardSlot> cardslots = base.Card.OpponentCard ? Singleton<BoardManager>.Instance.OpponentSlotsCopy : Singleton<BoardManager>.Instance.PlayerSlotsCopy;
+                bool successfulTriggerShown = false;
+                foreach (CardSlot slot in cardslots)
                 {
                     if (slot.Card == null)
                     {
@@ -55,9 +58,9 @@ namespace NevernamedsSigils
                             yield return base.PreSuccessfulTriggerSequence();
                         }
                         successfulTriggerShown = true;
-                        yield return Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName("Squirrel"), slot, 0.1f, true);
+                        yield return Singleton<BoardManager>.Instance.CreateCardInSlot(CardLoader.GetCardByName(CardtoSpawn), slot, 0.1f, true);
                     }
-                    else if (slot.Card.Info.name == "Squirrel")
+                    else if (slot.Card.Info.name == CardtoSpawn)
                     {
                         if (!successfulTriggerShown)
                         {
@@ -69,11 +72,17 @@ namespace NevernamedsSigils
                         slot.Card.Anim.LightNegationEffect();
                         slot.Card.AddTemporaryMod(new CardModificationInfo(0, 1));
                     }
-
                 }
+                yield return new WaitForSeconds(0.2f);
             }
-            yield return new WaitForSeconds(0.2f);
             yield break;
+        }
+        public string CardtoSpawn
+        {
+            get
+            {
+                return (base.Card.Info.GetExtendedProperty("FriendshipBondOverride") != null) ? base.Card.Info.GetExtendedProperty("FriendshipBondOverride") : "Squirrel";
+            }
         }
 
     }

@@ -44,7 +44,7 @@ namespace NevernamedsSigils
         }
         public override List<CardSlot> GetOpposingSlots(List<CardSlot> originalSlots, List<CardSlot> otherAddedSlots)
         {
-            return (base.Card.OpponentCard ? BoardManager.Instance.GetSlots(true) : BoardManager.Instance.GetSlots(false)).FindAll((CardSlot x) => x.Index.isEven());
+            return (base.Card.OpponentCard ? BoardManager.Instance.GetSlots(true) : BoardManager.Instance.GetSlots(false)).FindAll((CardSlot x) => x.Index.IsEven());
         }
     }
 }

@@ -43,7 +43,7 @@ namespace NevernamedsSigils
             {
                 if (Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) == null))
                 {
-                    CardInfo toQueue = Tools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), base.Card.Info.GetExtendedProperty("SummonerGivesRareCards") != null).Clone() as CardInfo;
+                    CardInfo toQueue = CardTools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), (base.Card.Info.GetExtendedProperty("SummonerGivesRareCards") != null) ? TriRarity.Rare : TriRarity.Common).Clone() as CardInfo;
                     if (toQueue != null)
                     {
                         if (base.Card.Info.GetExtendedProperty("SummonerAdoptsMods") != null)
@@ -55,7 +55,7 @@ namespace NevernamedsSigils
                             for (int i = 0; i < NumberOfSigils; i++)
                             {
                                 CardModificationInfo inf = new CardModificationInfo();
-                                inf.abilities.Add(Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, toQueue, new List<Ability>() { Summoner.ability }));
+                                inf.abilities.Add(SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, toQueue, new List<Ability>() { Summoner.ability }));
                                 toQueue.Mods.Add(inf);
                             }
                         }

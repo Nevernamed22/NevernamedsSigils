@@ -13,9 +13,9 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Blood Dependent", "If [creature] does not strike another creature during the attack phase, it will perish at the start of the owner's next turn.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Blood Dependent", "If [creature] does not strike another creature during its turn, it will perish at the start of the owner's next turn.",
                       typeof(BloodDependent),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook },
                       powerLevel: -3,
                       stackable: false,
                       opponentUsable: false,

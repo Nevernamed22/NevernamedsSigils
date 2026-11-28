@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Wild Shape", "When [creature] is played, it transforms based on what gem colours its owner controls.",
                       typeof(WildShape),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook, Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook, Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,
@@ -52,7 +52,7 @@ namespace NevernamedsSigils
                 else
                 {
                     CardModificationInfo toGive = new CardModificationInfo(1, 2);
-                    toGive.abilities.Add(Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null));
+                    toGive.abilities.Add(SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null));
                     base.Card.AddTemporaryMod(toGive);
                     base.Card.RenderCard();
                 }
@@ -63,7 +63,7 @@ namespace NevernamedsSigils
                 else
                 {
                     CardModificationInfo toGive = new CardModificationInfo(1, 0);
-                    toGive.abilities.Add(Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null));
+                    toGive.abilities.Add(SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null));
                     base.Card.AddTemporaryMod(toGive);
                     base.Card.RenderCard();
                 }
@@ -83,7 +83,7 @@ namespace NevernamedsSigils
                 else
                 {
                     CardModificationInfo toGive = new CardModificationInfo(0, 2);
-                    toGive.abilities.Add(Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null));
+                    toGive.abilities.Add(SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null));
                     base.Card.AddTemporaryMod(toGive);
                     base.Card.RenderCard();
                 }
@@ -111,7 +111,7 @@ namespace NevernamedsSigils
                 if (base.Card.Info.GetExtendedProperty("WildShapeFormBlue") != null) { yield return EvolveIntoSetCard(base.Card.Info.GetExtendedProperty("WildShapeFormBlue")); }
                 else
                 {
-                    base.Card.AddTemporaryMod(new CardModificationInfo(Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null)));
+                    base.Card.AddTemporaryMod(new CardModificationInfo(SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null)));
                     base.Card.RenderCard();
                 }
             }

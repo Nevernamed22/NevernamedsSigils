@@ -59,9 +59,9 @@ namespace NevernamedsSigils
         {
             if (flipped)
             {
-                return (base.Card.OpponentCard ? BoardManager.Instance.GetSlots(true) : BoardManager.Instance.GetSlots(false)).FindAll((CardSlot x) => !x.Index.isEven());
+                return (base.Card.OpponentCard ? BoardManager.Instance.GetSlots(true) : BoardManager.Instance.GetSlots(false)).FindAll((CardSlot x) => !x.Index.IsEven());
             }
-            return (base.Card.OpponentCard ? BoardManager.Instance.GetSlots(true) : BoardManager.Instance.GetSlots(false)).FindAll((CardSlot x) => x.Index.isEven());
+            return (base.Card.OpponentCard ? BoardManager.Instance.GetSlots(true) : BoardManager.Instance.GetSlots(false)).FindAll((CardSlot x) => x.Index.IsEven());
         }
     }
 }

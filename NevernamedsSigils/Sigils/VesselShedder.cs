@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Vessel Shedder", "At the end of the owner's turn, [creature] will move in the direction inscrybed in the sigil and drop an Empty Vessel in its old place.",
                       typeof(VesselShedder),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.BountyHunter },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,
@@ -27,8 +27,7 @@ namespace NevernamedsSigils
         public static Ability ability;
         public override IEnumerator PostSuccessfulMoveSequence(CardSlot cardSlot)
         {
-            bool flag = cardSlot.Card == null;
-            if (flag)
+            if (cardSlot.Card == null)
             {
                 string card = "EmptyVessel";
                 if (Tools.GetActAsInt() == 3 && StoryEventsData.EventCompleted(StoryEvent.GemsModuleFetched)) { card = Tools.SeededRandomElement(new List<string>() { "EmptyVessel_BlueGem", "EmptyVessel_GreenGem", "EmptyVessel_OrangeGem" }); }

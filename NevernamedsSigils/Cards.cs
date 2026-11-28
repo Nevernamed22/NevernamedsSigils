@@ -4,13 +4,19 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 using InscryptionAPI.Card;
+using UnityEngine;
 
 namespace NevernamedsSigils
 {
     public static class Cards
     {
+        public static Texture2D blankDecal;
+        public static Texture2D blankDecal2;
         public static void Init()
         {
+            blankDecal = Tools.LoadTex("NevernamedsSigils/Resources/Appearances/blankdecaltex.png");
+            blankDecal2 = Tools.LoadTex("NevernamedsSigils/Resources/Appearances/blankdecaltex.png");
+
             SigilSetupUtility.NewCard("SigilNevernamed WrigglingPereiopod",
                 "Wriggling Pereiopod",
                 0,
@@ -136,7 +142,7 @@ namespace NevernamedsSigils
                 CardTemple.Wizard,
                 description: "",
                 abilities: new List<Ability>() { Ability.Reach, Ability.GemDependant },
-                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/enchantedpine_pixel.png")
+                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/enchantedpine_pixel_better.png")
                 );
 
             SigilSetupUtility.NewCard("SigilNevernamed UnnaturalCreature",
@@ -147,7 +153,8 @@ namespace NevernamedsSigils
                CardTemple.Nature,
                description: "",
                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcreature.png"),
-               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcreature_emission.png")
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcreature_emission.png"),
+                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/unnaturalcreature_pixel.png")
                );
 
             SigilSetupUtility.NewCard("SigilNevernamed ShadowedCreature",
@@ -248,7 +255,7 @@ namespace NevernamedsSigils
                 abilities: new List<Ability>() { },
                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/remotecontroller.png"),
                 pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/remotecontroller_pixel.png")
-               );
+               ).SetExtendedProperty("IsRemoteController", "Yes");
 
             SigilSetupUtility.NewCard("SigilNevernamed SpiritBeast",
                "Spirit Beast",
@@ -316,49 +323,6 @@ namespace NevernamedsSigils
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/vomitgrimora.png")
                 );
 
-            CardInfo morefish = SigilSetupUtility.NewCard("SigilNevernamed MoreFish",
-                  "More Fish",
-                  0,
-                  1,
-                  new List<CardMetaCategory> { },
-                  CardTemple.Nature,
-                  bonesCost: 3,
-                  description: "The bloated, everpregnant guppy... it always contains more fish...",
-                  defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/morefish.png"),
-                 emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/morefish_emission.png"),
-                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.RareCardBackground },
-                 abilities: new List<Ability>() { GiftBearerCustom.ability }
-                  ).SetExtendedProperty("GiftBearerCustomPoolIdentifier", "FishbotFishPool");
-            morefish.SetExtendedProperty("FishbotFishPool", "true");
-
-            SigilSetupUtility.NewCard("SigilNevernamed BadFish",
-                  "Bad Fish",
-                  0,
-                  1,
-                  new List<CardMetaCategory> { },
-                  CardTemple.Nature,
-                  bonesCost: 3,
-                  description: "",
-                  defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/badfish.png"),
-                 emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/badfish_emission.png"),
-                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.RareCardBackground },
-                 abilities: new List<Ability>() { Ability.BuffEnemy, Ability.Brittle }
-                  ).SetExtendedProperty("FishbotFishPool", "true");
-
-            SigilSetupUtility.NewCard("SigilNevernamed GoodFish",
-                  "Good Fish",
-                  2,
-                  2,
-                  new List<CardMetaCategory> { },
-                  CardTemple.Nature,
-                  description: "",
-                  bonesCost: 6,
-                  defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/goodfish.png"),
-                 emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/goodfish_emission.png"),
-                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.RareCardBackground },
-                 abilities: new List<Ability>() { Ability.Reach, Ability.Sentry, Ability.Sharp, Ability.Sniper }
-                  ).SetExtendedProperty("FishbotFishPool", "true");
-
             SigilSetupUtility.NewCard("SigilNevernamed WolfPelt",
                "Wolf Pelt", 0, 2, new List<CardMetaCategory> { }, CardTemple.Nature, description: "",
                 abilities: new List<Ability>() { }, traits: new List<Trait>() { Trait.Pelt, Trait.Terrain },
@@ -398,7 +362,7 @@ namespace NevernamedsSigils
 
             SigilSetupUtility.NewCard("SigilNevernamed ExcisedPowerCell",
               "Excised Power Cell", 0, 1, new List<CardMetaCategory> { }, CardTemple.Tech, description: "",
-               abilities: new List<Ability>() { Ability.GainBattery, Recharge.ability, InstantEffect.ability }, traits: new List<Trait>() { Trait.Terrain },
+               abilities: new List<Ability>() { Ability.GainBattery, Recharge.ability }, traits: new List<Trait>() { Trait.Terrain },
                appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { },
                  pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/excisedpowercell_pixel.png"),
                  preventBones: true
@@ -577,6 +541,143 @@ namespace NevernamedsSigils
                 abilities: new List<Ability>() {  },
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/buttress.png"),
                 pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/buttress_pixel.png")
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed UnnaturalContraption",
+               "Unnatural Contraption",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Tech,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcontraption.png"),
+                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/unnaturalcontraption_pixel.png")
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed UnnaturalCadaver",
+               "Unnatural Cadaver",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Undead,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcadaver.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcadaver_emission.png"),
+                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/unnaturalcadaver_pixel.png")
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed CarrotOnAStick",
+               "Carrot On A Stick",
+               0,
+               2,
+               new List<CardMetaCategory> { },
+               CardTemple.Nature,
+               description: "",
+               bonesCost: 1,
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() {  },
+                traits: new List<Trait>() { Trait.Terrain },
+                appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.TerrainLayout, CardAppearanceBehaviour.Appearance.TerrainBackground },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/carrotonastick.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/carrotonastick_emission.png")
+               ).SetExtendedProperty("IsRemoteController", "Yes");
+
+            SigilSetupUtility.NewCard("SigilNevernamed MindController",
+               "Mind Controller",
+               0,
+               2,
+               new List<CardMetaCategory> { },
+               CardTemple.Undead,
+               description: "",
+               bonesCost: 1,
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/mindcontroller.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/mindcontroller_emission.png"),
+                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/mindcontroller_pixel.png")
+               ).SetExtendedProperty("IsRemoteController", "Yes");
+
+            SigilSetupUtility.NewCard("SigilNevernamed Mycobot",
+               "Unnatural Cadaver",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Undead,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcadaver.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/unnaturalcadaver_emission.png"),
+                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/unnaturalcadaver_pixel.png")
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed Mycobeast",
+               "Mycobeast",
+               0,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Nature,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/mycobeast.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/mycobeast_emission.png")
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed Mycodaver",
+               "Mycodaver",
+               0,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Undead,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/mycodaver.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/mycodaver_emission.png")
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed EmeraldEndoskeleton",
+               "Emerald Endoskeleton",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Tech,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { Ability.Brittle, Ability.GainGemGreen },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/emeraldendoskeleton.png"),
+                decals : new List<UnityEngine.Texture>() { blankDecal, blankDecal, Tools.LoadTex("NevernamedsSigils/Resources/Cards/emeraldendoskeleton_decal.png") }
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed RubyEndoskeleton",
+               "Ruby Endoskeleton",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Tech,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { Ability.Brittle, Ability.GainGemOrange },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/rubyendoskeleton.png"),
+                decals: new List<UnityEngine.Texture>() { blankDecal, blankDecal, Tools.LoadTex("NevernamedsSigils/Resources/Cards/rubyendoskeleton_decal.png") }
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed SapphireEndoskeleton",
+               "Sapphire Endoskeleton",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Tech,
+               description: "",
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { Ability.Brittle, Ability.GainGemBlue },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/sapphireendoskeleton.png"),
+                decals: new List<UnityEngine.Texture>() { blankDecal, blankDecal, Tools.LoadTex("NevernamedsSigils/Resources/Cards/sapphireendoskeleton_decal.png") }
                );
         }
     }

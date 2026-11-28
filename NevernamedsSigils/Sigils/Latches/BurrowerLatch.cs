@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Burrower Latch", "When [creature] perishes, its owner chooses a creature to gain the burrower sigil.",
                       typeof(BurrowerLatch),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular },
                       powerLevel: 1,
                       stackable: false,
                       opponentUsable: true,

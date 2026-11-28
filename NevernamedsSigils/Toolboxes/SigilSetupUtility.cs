@@ -18,7 +18,7 @@ namespace NevernamedsSigils
             info.powerLevel = powerLevel;
             info.canStack = stackable;
             info.opponentUsable = opponentUsable;
-            if (pixelTex != null) info.pixelIcon = Tools.ConvertTexToSprite(pixelTex);
+            if (pixelTex != null) info.pixelIcon = TexTools.ConvertTexToSprite(pixelTex);
             info.metaCategories = categories != null ? categories : new List<AbilityMetaCategory>() { };
             info.conduit = isConduit;
             info.activated = isActivated;

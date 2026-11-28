@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bleach", "When [creature] is played, all opponent creatures lose all sigils.",
                       typeof(Bleach),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,

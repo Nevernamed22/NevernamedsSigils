@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Unstable Gems", "While [creature] is on the board, all friendly creatures which cost a mox gem will gain the brittle sigil when played.",
                       typeof(UnstableGems),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: -3,
                       stackable: false,
                       opponentUsable: false,

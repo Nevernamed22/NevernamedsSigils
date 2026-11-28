@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Mystery Mox", "When [creature] is drawn, this sigil is replaced by a random gem-granting sigil.",
                       typeof(MysteryMox),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 0,
                       stackable: false,
                       opponentUsable: false,

@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Green Inspiration", "While [creature] is on the board, all friendly creatures which cost a green gem gain +2 health.",
                       typeof(GreenInspiration),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,

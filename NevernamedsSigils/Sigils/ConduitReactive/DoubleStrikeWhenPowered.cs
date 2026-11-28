@@ -12,11 +12,11 @@ namespace NevernamedsSigils
 {
     public class DoubleStrikeWhenPowered : ExtendedAbilityBehaviour
     {
-        new public static void Init()
+        public static void Init()
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Double Strike When Powered", "If [creature] is within a circuit, it will strike the opposing space an additional time when it attacks.",
                       typeof(DoubleStrikeWhenPowered),
-                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3BuildACard, AbilityMetaCategory.Part3Modular },
+                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3BuildACard, AbilityMetaCategory.Part3Modular },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,
@@ -26,7 +26,7 @@ namespace NevernamedsSigils
 
             ability = newSigil.ability;
         }
-        new public static Ability ability;
+        public static Ability ability;
         public override Ability Ability
         {
             get

@@ -75,7 +75,11 @@ namespace NevernamedsSigils
         }
         private void ModifySpawnedCard(CardInfo card)
         {
-            List<Ability> abilities = base.Card.Info.Abilities;
+            List<Ability> abilities = new List<Ability>();
+            foreach(CardModificationInfo permmod in base.Card.Info.Mods)
+            {
+                abilities.AddRange(permmod.abilities);
+            }
             foreach (CardModificationInfo cardModificationInfo in base.Card.TemporaryMods)
             {
                 abilities.AddRange(cardModificationInfo.abilities);

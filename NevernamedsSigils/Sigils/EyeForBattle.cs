@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Eye For Battle", "[creature] will lose all attack power if it is not directly opposing an opponent's creature.",
                       typeof(EyeForBattle),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.GrimoraRulebook },
                       powerLevel: -2,
                       stackable: false,
                       opponentUsable: false,

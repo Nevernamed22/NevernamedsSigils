@@ -15,14 +15,14 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Trinket Bearer", "When [creature] is played, it grants it's owner a random item.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Trinket Carder", "When [creature] is played, it grants it's owner a random item card.",
                       typeof(Act2TrinketBearer),
                       categories: new List<AbilityMetaCategory> { Plugin.Part2Modular },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,
-                      tex: null,
-                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/act2trinketbearer.png"),
+                      tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/trinketcarder.png"),
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/trinketcarder_pixel.png"),
                       triggerText: "[creature] pulls out a random item."
                       );
 
@@ -40,6 +40,33 @@ namespace NevernamedsSigils
         {
             return true;
         }
+        public string PoolIdentifier
+        {
+            get
+            {
+                string id = "";
+                switch (Tools.GetActAsInt())
+                {
+                    case 1:
+                        id = "TrinketCarderAct1ItemCard";
+                        break;
+                    case 2:
+                        id = "TrinketCarderAct2ItemCard";
+                        break;
+                    case 3:
+                        id = "TrinketCarderAct3ItemCard";
+                        break;
+                    case 4:
+                        id = "TrinketCarderGrimoraItemCard";
+                        break;
+                }
+                if (base.Card.Info.GetExtendedProperty("TrinketCarderCustomPoolIdentifier") != null)
+                {
+                    id = base.Card.Info.GetExtendedProperty("TrinketCarderCustomPoolIdentifier");
+                }
+                return id;
+            }
+        }
         public override IEnumerator OnResolveOnBoard()
         {
             if (base.Card.OpponentCard)
@@ -47,7 +74,7 @@ namespace NevernamedsSigils
                 if (Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) == null))
                 {
                     yield return base.PreSuccessfulTriggerSequence();
-                    List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.GetExtendedProperty("Act2TrinketBearerItemCard") != null);
+                    List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.GetExtendedProperty(PoolIdentifier) != null);
                     int index = SeededRandom.Range(0, cards.Count, base.GetRandomSeed());
                     PlayableCard playableCard = CardSpawner.SpawnPlayableCard(cards[index]);
 
@@ -70,7 +97,7 @@ namespace NevernamedsSigils
         {
             get
             {
-                List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.GetExtendedProperty("Act2TrinketBearerItemCard") != null);
+                List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.GetExtendedProperty(PoolIdentifier) != null);
                 int index = SeededRandom.Range(0, cards.Count, base.GetRandomSeed());
                 return cards[index];
             }

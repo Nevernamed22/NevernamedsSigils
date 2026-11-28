@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using GBC;
+using InscryptionAPI.Card;
 
 namespace NevernamedsSigils
 {
@@ -87,7 +88,7 @@ namespace NevernamedsSigils
             {
                 if (card.OpponentCard)
                 {
-                    if (card.HasAbility(Ability.Flying) && card.slot)
+                    if ((card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability)) && card.slot)
                     {
                         List<CardSlot> toCheck = BoardManager.Instance.GetSlots(false).FindAll(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) != null && Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x).HasAbility(Wingrider.ability));
                         if (toCheck != null && toCheck.Count > 0)
@@ -110,22 +111,47 @@ namespace NevernamedsSigils
             }
         }
     }
-    [HarmonyPatch(typeof(BoardManager), "QueueCardForSlot")]
+
+    [HarmonyPatch(typeof(Opponent), "QueueCard", MethodType.Normal)]
     public class QueueCardForSlotPatch
     {
         [HarmonyPostfix]
-        public static void Postfix(PlayableCard card, CardSlot slot, float tweenLength = 0.1f, bool doTween = true, bool setStartPosition = true)
+        public static IEnumerator Postfix(IEnumerator enumerator, Opponent __instance, CardInfo cardInfo, CardSlot slot, bool doTween = true, bool changeView = true, bool setStartPosition = true)
         {
+            yield return enumerator;
+
             List<CardSlot> slots = Singleton<BoardManager>.Instance.opponentSlots;
             foreach (CardSlot opslot in slots)
             {
-                if (opslot != null && opslot.Card != null && opslot.Card.GetComponent<Divination>())
+                if (opslot != null && opslot.Card != null && opslot.Card.GetComponent<Divination>() && !opslot.Card.GetComponent<Divination>().expended)
                 {
-                    opslot.Card.GetComponent<Divination>().OnOpponentCardQueued(card);
+                   yield return opslot.Card.GetComponent<Divination>().OnOpponentCardQueued(cardInfo, slot);
+                }
+            }
+            yield break;
+        }
+    }
+
+    [HarmonyPatch(typeof(AI), "SelectSlotsForCards")]
+    public class AISelectSlotsForCardsPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(AI __instance, List<CardInfo> cardInfos, CardSlot[] slots, ref List<CardSlot> __result)
+        {
+            if (__result != null && __result.Count > 0)
+            {
+                List<CardSlot> opSlots = Singleton<BoardManager>.Instance.opponentSlots;
+                foreach (CardSlot opslot in opSlots)
+                {
+                    if (opslot != null && opslot.Card != null && opslot.Card.GetComponent<Divination>())
+                    {
+                        opslot.Card.GetComponent<Divination>().OnOpponentSelectSlotsForCards(cardInfos, slots, TurnManager.Instance.TurnNumber, __result);
+                    }
                 }
             }
         }
     }
+
 
     [HarmonyPatch(typeof(PlayerHand), "PlayCardOnSlot")]
     public class PlayCardOnSlotPatch

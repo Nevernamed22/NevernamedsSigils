@@ -41,7 +41,7 @@ namespace NevernamedsSigils
         {
             get
             {
-                CardInfo gift = Tools.GetRandomCardOfTempleAndQuality(CardTemple.Nature, 1, UnityEngine.Random.value <= 0.1f ? true : false, Tribe.Hooved, false, new List<string>() { "Nevernamed HeartOfHarts" }).Clone() as CardInfo;
+                CardInfo gift = CardTools.GetRandomCardOfTempleAndQuality(CardTemple.Nature, 1, UnityEngine.Random.value <= 0.1f ? TriRarity.Rare : TriRarity.Common, Tribe.Hooved, false, new List<string>() { "Nevernamed HeartOfHarts" }).Clone() as CardInfo;
                 gift.Mods.Add(base.Card.CondenseMods(new List<Ability>() { HartsWithin.ability }));
                 return gift;
             }

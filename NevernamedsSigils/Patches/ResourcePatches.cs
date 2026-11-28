@@ -84,7 +84,7 @@ namespace NevernamedsSigils
                     PlayableCard saccer = Singleton<BoardManager>.Instance.CurrentSacrificeDemandingCard;
                     if (saccer.HasAbility(BloodFromStone.ability)) __result = true;
                 }
-                if (Tools.GetNumberOfSigilOnBoard(true, BloodMagic.ability) > 0 && __instance.HasTrait(Trait.Gem)) { __result = true; }
+                if (SigilTools.GetNumberOfSigilOnBoard(true, BloodMagic.ability) > 0 && __instance.HasTrait(Trait.Gem)) { __result = true; }
                 if (__instance.Info.GetExtendedProperty("CardAlwaysSacrificeable") != null) { __result = true; }
             }
 
@@ -105,7 +105,7 @@ namespace NevernamedsSigils
                          && __instance.EnergyCost <= Singleton<ResourcesManager>.Instance.PlayerEnergy
                          && __instance.GemsCostRequirementMet()
                          && Singleton<BoardManager>.Instance.SacrificesCreateRoomForCard(__instance, Singleton<BoardManager>.Instance.PlayerSlotsCopy);
-                }            
+                }
             }
             if (__instance?.Info?.GetExtendedProperty("PreventPlay") != null || (__instance.Info.HasAbility(Malware.ability) && (((LifeManager.GOAL_BALANCE * 2) - Singleton<LifeManager>.Instance.DamageUntilPlayerWin) > 3)))
             {
@@ -146,7 +146,14 @@ namespace NevernamedsSigils
             {
                 if (card)
                 {
-                    if (card.GetExtendedProperty("PreventPlay") != null || card.HasAbility(MoxMax.ability) || card.HasAbility(InstantEffect.ability)) { __result = false; }
+                    if (card.GetExtendedProperty("ExcludeFromFairHand") != null || card.GetExtendedProperty("PreventPlay") != null || card.HasAbility(MoxMax.ability) || card.HasAbility(InstantEffect.ability)) { __result = false; }
+                }
+            }
+            else
+            {
+                if (card)
+                {
+                    if (card.GetExtendedProperty("AlwaysValidForFairHand") != null) { __result = true; }
                 }
             }
         }
@@ -166,13 +173,13 @@ namespace NevernamedsSigils
 
                     modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
                     modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Exsanguination.ability)).Count;
-                    if (card != null && card.Info != null && card.HasAbility(Ability.Flying)) { modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                    if (card != null && card.Info != null && (card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability))) { modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
                 }
                 else //Unfriendly
                 {
                     modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
                     modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Exsanguination.ability)).Count;
-                    if (card != null && card.Info != null && card.HasAbility(Ability.Flying)) { modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                    if (card != null && card.Info != null && (card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability))) { modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
                 }
             }
 
@@ -190,12 +197,12 @@ namespace NevernamedsSigils
             if (card.InHand || !card.OpponentCard) //Friendly
             {
                 modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
-                if (card != null && card.Info != null && card.HasAbility(Ability.Flying)) { modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                if (card != null && card.Info != null && (card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability))) { modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
             }
             else //Unfriendly
             {
                 modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
-                if (card != null && card.Info != null && card.HasAbility(Ability.Flying)) { modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                if (card != null && card.Info != null && (card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability))) { modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
             }
 
             __result += modification;
@@ -217,14 +224,14 @@ namespace NevernamedsSigils
                 gemsToRemove += Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
                 gemsToRemove += Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(PerfectForm.ability)).Count;
                 gemsToRemove += Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(ImmaculateForm.ability)).Count * 2;
-                if (card != null && card.Info != null && card.HasAbility(Ability.Flying)) { gemsToRemove += Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                if (card != null && card.Info != null && (card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability))) { gemsToRemove += Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
             }
             else //Unfriendly
             {
                 gemsToRemove += Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
                 gemsToRemove += Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(PerfectForm.ability)).Count;
                 gemsToRemove += Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(ImmaculateForm.ability)).Count * 2;
-                if (card != null && card.Info != null && card.HasAbility(Ability.Flying)) { gemsToRemove += Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                if (card != null && card.Info != null && (card.HasAbility(Ability.Flying) || card.HasAbility(TrainedFlier.ability))) { gemsToRemove += Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
             }
 
             for (int i = 0; i < gemsToRemove; i++)
@@ -245,16 +252,39 @@ namespace NevernamedsSigils
             if (__instance.InHand || !__instance.OpponentCard) //Friendly
             {
                 modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
-                if (__instance != null && __instance.Info != null && __instance.HasAbility(Ability.Flying)) { modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                if (__instance != null && __instance.Info != null && (__instance.HasAbility(Ability.Flying) || __instance.HasAbility(TrainedFlier.ability))) { modification -= Singleton<BoardManager>.Instance.playerSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
             }
             else //Unfriendly
             {
                 modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(TestSigil.ability)).Count;
-                if (__instance != null && __instance.Info != null && __instance.HasAbility(Ability.Flying)) { modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
+                if (__instance != null && __instance.Info != null && (__instance.HasAbility(Ability.Flying) || __instance.HasAbility(TrainedFlier.ability))) { modification -= Singleton<BoardManager>.Instance.opponentSlots.FindAll(x => x.Card != null && x.Card.Info != null && x.Card.temporaryMods != null && x.Card.HasAbility(Freefall.ability)).Count; }
             }
 
             __result += modification;
             __result = Math.Max(__result, 0);
+        }
+    }
+
+
+    [HarmonyPatch(typeof(CardDrawPiles))]
+    public static class NumDraws
+    {
+        [HarmonyPostfix, HarmonyPatch(nameof(CardDrawPiles.NumDrawPhaseDraws), MethodType.Getter)]
+        public static void Postfix(ref int __result, CardDrawPiles __instance)
+        {
+            
+           __result += SigilTools.GetNumberOfSigilOnBoard(true, Ambidextrous.ability);
+        }
+    }
+
+    [HarmonyPatch(typeof(CardDrawPiles3D))]
+    public static class NumDraws3D
+    {
+        [HarmonyPostfix, HarmonyPatch(nameof(CardDrawPiles3D.NumDrawPhaseDraws), MethodType.Getter)]
+        public static void Postfix(ref int __result, CardDrawPiles3D __instance)
+        {
+            
+            __result += SigilTools.GetNumberOfSigilOnBoard(true, Ambidextrous.ability);
         }
     }
 }

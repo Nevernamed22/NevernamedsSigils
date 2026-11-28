@@ -407,7 +407,7 @@ namespace NevernamedsSigils
         public static List<Sprite> SetupSpritesForPartAndTribe(int amount, string part, string tribe, string sourceFolder = "AnimalDeathcards")
         {
             List<Sprite> toReturn = new List<Sprite>();
-            for (int i = 1; i <= amount; i++) { toReturn.Add(Tools.ConvertTexToSprite(Tools.LoadTex($"NevernamedsSigils/Resources/{sourceFolder}/{part}_{tribe}_{i}.png"))); }
+            for (int i = 1; i <= amount; i++) { toReturn.Add(TexTools.ConvertTexToSprite(Tools.LoadTex($"NevernamedsSigils/Resources/{sourceFolder}/{part}_{tribe}_{i}.png"))); }
             return toReturn;
         }
 
@@ -421,8 +421,8 @@ namespace NevernamedsSigils
         private static List<string> RobotSyllable3 = new List<string>() { " 2000", " 3000", "matic", "Bot", " bot", " You", " thing", "robo", " Esq.", " X", " Boi", " Jr.", " Man", "tron", "tronic", " .v4", "man", "droid", " droid", " Toe", " Me" };
         //Undead Names
         private static List<string> UndeadSyllable1 = new List<string>() { "Dr. ", "Master ", "The ", "Sir ", "Horrid ", "Festering ", "Gruesome ", "Corpulent ", "Lady ", "Madame ", "Capt. ", "First Mate ", "Loathesome ", "Dear ", "The Late ", "Mad ", "Msgr. ", "Prof. ", "Unholy ", "Evil ", "Dead ", "Wild ", "Lt. ", "Baron ", "Duke ", "Duke of ", "Starved ", "Smooth " };
-        private static List<string> UndeadSyllable2 = new List<string>() { "Bones", "Graves", "Deads", "Ghoul", "Frost", "Dirt", "Heart", "Rip", "Dark", "Cold", "Limb", "Bone", "Skull", "Skulls", "Femur", "Rot", "Pus", "Blood", "Bile", "Murder", "Ooze", "Tomb", "Crypt", "Coffin", "Dung", "Wight", "Phantom", "Ghost", "Spirit", "Salt", "Sea", "Grim", "Prim", "Slick", "Boar", "Skin", "Arm", "Leg", "Spore", "Shroom", "Scum", "Fire", "Fly", "Maggot", "Worm", "Sport", "Dog", "Hound", "Doom", "Woof", "Cann", "Tumor", "Snow", "Brain" };
-        private static List<string> UndeadSyllable3 = new List<string>() { "alot", "fly", "ley", "ton", "wick", "man", " Esq.", "lin", "walker", "smith", "snag", "break", "rot", "pour", "drip", "lord", "ra", "ora", "ick", "sley", "thief", "eater", "wick", "yer", "yar", " Jones", "digger", "ish", "erra", "icus", "ica", "starved", "mouth", "sucker", "meister", "beard", "bark", "shaw", "jaw", "tooth", "oli", "olas" };
+        private static List<string> UndeadSyllable2 = new List<string>() { "Bones", "Graves", "Deads", "Ghoul", "Frost", "Dirt", "Heart", "Rip", "Dark", "Cold", "Limb", "Bone", "Skull", "Skulls", "Femur", "Rot", "Pus", "Blood", "Bile", "Murder", "Ooze", "Tomb", "Crypt", "Coffin", "Dung", "Wight", "Phantom", "Ghost", "Spirit", "Salt", "Sea", "Grim", "Prim", "Slick", "Boar", "Skin", "Arm", "Leg", "Spore", "Shroom", "Scum", "Fire", "Fly", "Maggot", "Worm", "Sport", "Dog", "Hound", "Doom", "Woof", "Cann", "Tumor", "Snow", "Brain", "Zom" };
+        private static List<string> UndeadSyllable3 = new List<string>() { "alot", "fly", "ley", "ton", "wick", "man", " Esq.", "lin", "walker", "smith", "snag", "break", "rot", "pour", "drip", "lord", "ra", "ora", "ick", "sley", "thief", "eater", "wick", "yer", "yar", " Jones", "digger", "ish", "erra", "icus", "ica", "starved", "mouth", "sucker", "meister", "beard", "bark", "shaw", "jaw", "tooth", "oli", "olas", "boss" };
     }
 }
 

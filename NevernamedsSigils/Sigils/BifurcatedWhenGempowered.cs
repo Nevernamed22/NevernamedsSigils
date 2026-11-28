@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bifurcated When Gempowered", "If its owner has an Orange Gem, [creature] will strike each opposing space to the left and right of the space across from it.",
                       typeof(BifurcatedWhenGempowered),
-                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
+                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,

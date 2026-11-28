@@ -44,7 +44,7 @@ namespace NevernamedsSigils
         {
             if (base.Card.OpponentCard)
             {
-                PlayableCard toSteal = Tools.GetStrongestCardOnBoard(true, false, Stalwart.ability);
+                PlayableCard toSteal = CardTools.GetStrongestCardOnBoard(true, false, Stalwart.ability);
                 if (toSteal != null && Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => x.Card == null))
                 {
                     CardSlot target = Tools.SeededRandomElement(Singleton<BoardManager>.Instance.OpponentSlotsCopy.FindAll(x => x.Card == null));

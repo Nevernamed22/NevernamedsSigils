@@ -17,7 +17,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Nature Of The Beast", "When [creature] perishes, a completely random creature is created in the owner's hand.",
                       typeof(NatureOfTheBeast),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair3 },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair3 },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,
@@ -40,11 +40,22 @@ namespace NevernamedsSigils
         }
         public override IEnumerator OnDie(bool wasSacrifice, PlayableCard killer)
         {
+            yield return base.PreSuccessfulTriggerSequence();
             if (base.Card.OpponentCard)
             {
+
                 if (Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) == null))
                 {
-                    PlayableCard playableCard = CardSpawner.SpawnPlayableCard(CardToDraw);
+                    PlayableCard playableCard = null;
+                    if (Tools.GetActAsInt() == 2)
+                    {
+                        playableCard = RandomisedCardHandler.GenerateRandomAmalgam(3 + Singleton<TurnManager>.Instance.TurnNumber, 0, base.Card.Info.temple);
+                        playableCard.Info.mods.Add(base.Card.CondenseMods(new List<Ability>() { NatureOfTheBeast.ability }, true));
+                    }
+                    else
+                    {
+                        playableCard = CardSpawner.SpawnPlayableCard(CardToDraw);
+                    }
                     playableCard.SetIsOpponentCard(true);
                     Singleton<TurnManager>.Instance.Opponent.ModifyQueuedCard(playableCard);
 
@@ -56,17 +67,25 @@ namespace NevernamedsSigils
             }
             else
             {
-                yield return base.PreSuccessfulTriggerSequence();
-                yield return base.CreateDrawnCard();
-                yield return base.LearnAbility(0f);
+                if (Tools.GetActAsInt() == 2)
+                {
+                    PlayableCard playableCard = RandomisedCardHandler.GenerateRandomAmalgam(3 + Singleton<TurnManager>.Instance.TurnNumber, 0, base.Card.Info.temple);
+                    playableCard.Info.mods.Add(base.Card.CondenseMods(new List<Ability>() { NatureOfTheBeast.ability }, true));
+                    yield return Singleton<PlayerHand>.Instance.AddCardToHand(playableCard, Singleton<CardSpawner>.Instance.spawnedPositionOffset, 0f);
+                    yield return new WaitForSeconds(0.45f);
+                }
+                else
+                {
+                    yield return base.CreateDrawnCard();
+                }
             }
+            yield return base.LearnAbility(0f);
             yield break;
         }
         public override CardInfo CardToDraw
         {
             get
             {
-
                 CardInfo deathcard = CustomDeathcardPortrait.CompletelyRandomAnimalDeathcard((Tools.GetActAsInt() == 3 ? 0 : 2) + Singleton<TurnManager>.Instance.TurnNumber);
                 deathcard.mods.Add(base.Card.CondenseMods(new List<Ability>() { NatureOfTheBeast.ability }, true));
                 return deathcard;

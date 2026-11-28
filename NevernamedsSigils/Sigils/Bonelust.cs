@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bonelust", "When [creature] kills another creature, it generates 3 bones for its owner.",
                       typeof(Bonelust),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, Plugin.Part2Modular, Plugin.GrimoraModChair3, AbilityMetaCategory.GrimoraRulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular, Plugin.GrimoraModChair3, AbilityMetaCategory.GrimoraRulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,

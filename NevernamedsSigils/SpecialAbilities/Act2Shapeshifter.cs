@@ -19,7 +19,7 @@ namespace NevernamedsSigils
         }
         public override bool RespondsToDrawn()
         {
-            return !base.Card.Info.mods.Exists(x => x.singletonId.Contains("Act2ShapeshifterIDMod"));
+            return !base.Card.Info.mods.Exists(x => !string.IsNullOrEmpty(x.singletonId) && x.singletonId.Contains("Act2ShapeshifterIDMod"));
         }
         public override IEnumerator OnDrawn()
         {
@@ -28,11 +28,11 @@ namespace NevernamedsSigils
         }
         public override bool RespondsToResolveOnBoard()
         {
-            return base.Card.Info.mods.Exists(x => x.singletonId.Contains("Act2ShapeshifterIDMod"));
+            return base.Card.Info.mods.Exists(x => !string.IsNullOrEmpty(x.singletonId) && x.singletonId.Contains("Act2ShapeshifterIDMod"));
         }
         public override IEnumerator OnResolveOnBoard()
         {
-            string singleton = base.Card.Info.mods.Find(x => x.singletonId.Contains("Act2ShapeshifterIDMod")).singletonId;
+            string singleton = base.Card.Info.mods.Find(x => !string.IsNullOrEmpty(x.singletonId) && x.singletonId.Contains("Act2ShapeshifterIDMod")).singletonId;
             singleton = singleton.Replace("Act2ShapeshifterIDMod", "");
             CardInfo reve = CardLoader.GetCardByName(singleton);
 
@@ -42,7 +42,7 @@ namespace NevernamedsSigils
 
         private IEnumerator RevealInBattle()
         {
-            string singleton = base.Card.Info.mods.Find(x => x.singletonId.Contains("Act2ShapeshifterIDMod")).singletonId;
+            string singleton = base.Card.Info.mods.Find(x => !string.IsNullOrEmpty(x.singletonId) && x.singletonId.Contains("Act2ShapeshifterIDMod")).singletonId;
             singleton = singleton.Replace("Act2ShapeshifterIDMod", "");
             CardInfo reve = CardLoader.GetCardByName(singleton);
 

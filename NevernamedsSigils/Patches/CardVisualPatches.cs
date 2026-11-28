@@ -9,54 +9,74 @@ using UnityEngine;
 
 namespace NevernamedsSigils
 {
-    [HarmonyPatch(typeof(PixelCardAbilityIcons), nameof(PixelCardAbilityIcons.DisplayAbilities), typeof(List<Ability>), typeof(PlayableCard))]
-    public class PixelDisplayCardsPatch
+    [HarmonyPatch]
+    public static class StupidDecalFixStolenDirectlyFromP03Kaycees
     {
+        [HarmonyPatch(typeof(DiskScreenCardDisplayer), nameof(DiskScreenCardDisplayer.DisplayInfo))]
         [HarmonyPrefix]
-        public static void PixelDisplayCards(ref List<Ability> abilities, PlayableCard card)
+        private static void AddThirdDecal(ref DiskScreenCardDisplayer __instance)
         {
-            if (card != null)
+            if (__instance.gameObject.transform.Find("Decal_Good") == null)
             {
-                for (int i = abilities.Count - 1; i >= 0; i--)
-                {
-                    if (card.Status.hiddenAbilities.Contains(abilities[i]))
-                    {
-                        abilities.RemoveAt(i);
-                    }
-                }
-                foreach (CardModificationInfo info in card.temporaryMods.FindAll((x) => x.abilities.Count > 0))
-                {
-                    foreach (Ability ab in info.abilities)
-                    {
-                        if (!card.Status.hiddenAbilities.Contains(ab)) abilities.Add(ab);
-                    }
-                }
-
-
+                GameObject portrait = __instance.portraitRenderer.gameObject;
+                GameObject decalFull = __instance.decalRenderers[1].gameObject;
+                GameObject decalGood = GameObject.Instantiate(decalFull, decalFull.transform.parent);
+                decalGood.name = "Decal_Good";
+                decalGood.transform.localPosition = portrait.transform.localPosition;
+                decalGood.transform.localScale = new Vector3(1.2f, 1f, 0f);
+                __instance.decalRenderers.Add(decalGood.GetComponent<Renderer>());
             }
         }
     }
 
-   /* [HarmonyPatch(typeof(PixelCardDisplayer), nameof(PixelCardDisplayer.DisplayInfo))]
-    public class PixelCardDisplayInfoPatch
-    {
-        [HarmonyPrefix]
-        public static void PixelDisplayInfo(PixelCardDisplayer __instance, CardRenderInfo renderInfo, PlayableCard playableCard)
-        {
-            
-            if (renderInfo != null && renderInfo.baseInfo != null && renderInfo.baseInfo.mods.Find((CardModificationInfo x) => x.gemify == true) != null)
-            {
-                __instance.gameObject.AddComponent<PixelGemificationBorder>();
-            }
-            else if (__instance.gameObject.GetComponent<PixelGemificationBorder>() != null)
-            {
-                UnityEngine.Object.Destroy(__instance.gameObject.GetComponent<PixelGemificationBorder>());
-            }
-            
-            
-        }
-    }*/
-    
+    /* [HarmonyPatch(typeof(PixelCardAbilityIcons), nameof(PixelCardAbilityIcons.DisplayAbilities), typeof(List<Ability>), typeof(PlayableCard))]
+     public class PixelDisplayCardsPatch
+     {
+         [HarmonyPrefix]
+         public static void PixelDisplayCards(ref List<Ability> abilities, PlayableCard card)
+         {
+             if (card != null)
+             {
+                 for (int i = abilities.Count - 1; i >= 0; i--)
+                 {
+                     if (card.Status.hiddenAbilities.Contains(abilities[i]))
+                     {
+                         abilities.RemoveAt(i);
+                     }
+                 }
+                 foreach (CardModificationInfo info in card.temporaryMods.FindAll((x) => x.abilities.Count > 0))
+                 {
+                     foreach (Ability ab in info.abilities)
+                     {
+                         if (!card.Status.hiddenAbilities.Contains(ab)) abilities.Add(ab);
+                     }
+                 }
+
+
+             }
+         }
+     }*/
+
+    /* [HarmonyPatch(typeof(PixelCardDisplayer), nameof(PixelCardDisplayer.DisplayInfo))]
+     public class PixelCardDisplayInfoPatch
+     {
+         [HarmonyPrefix]
+         public static void PixelDisplayInfo(PixelCardDisplayer __instance, CardRenderInfo renderInfo, PlayableCard playableCard)
+         {
+
+             if (renderInfo != null && renderInfo.baseInfo != null && renderInfo.baseInfo.mods.Find((CardModificationInfo x) => x.gemify == true) != null)
+             {
+                 __instance.gameObject.AddComponent<PixelGemificationBorder>();
+             }
+             else if (__instance.gameObject.GetComponent<PixelGemificationBorder>() != null)
+             {
+                 UnityEngine.Object.Destroy(__instance.gameObject.GetComponent<PixelGemificationBorder>());
+             }
+
+
+         }
+     }*/
+
 
     [HarmonyPatch(typeof(BoardManager3D), "OffsetCardNearBoard", 0)]
     public class OffsetSacrificeDemanderPatch
@@ -83,33 +103,4 @@ namespace NevernamedsSigils
               }
           }
       }*/
-
-    [HarmonyPatch(typeof(CardInfo), "GetGBCDescriptionLocalized")]
-    public class GBCDescriptionPatch
-    {
-        [HarmonyPostfix]
-        public static void Postfix(List<Ability> allAbilities, CardInfo __instance, ref string __result)
-        {
-            if (__instance && __instance.GetExtendedProperty("InherentRepulsive") != null)
-            {
-                string altered = $"If a creature would attack {__instance.DisplayedNameEnglish}, it does not." + " \n" + __result;
-                __result = altered;
-            }
-            if (__instance && __instance.HasTrait(Trait.Pelt))
-            {
-                string altered = $"{__instance.DisplayedNameEnglish} is a pelt." + " \n" + __result;
-                __result = altered;
-            }
-            if (__instance && __instance.GetExtendedProperty("PreventBones") != null)
-            {
-                string altered = "DOES NOT YIELD A BONE." + " \n" + __result;
-                __result = altered;
-            }
-            if (__instance && __instance.GetExtendedProperty("CardAlwaysSacrificeable") != null)
-            {
-                string altered = __result.Replace(Localization.Translate("CAN'T BE SACRIFICED."), "");
-                __result = altered;
-            }
-        }
-    }
 }

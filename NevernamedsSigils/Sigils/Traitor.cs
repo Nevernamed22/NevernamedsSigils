@@ -42,7 +42,7 @@ namespace NevernamedsSigils
             PlayableCard fleer = base.Card;
             CardSlot moveto = fleer.slot.opposingSlot;
 
-                yield return base.PreSuccessfulTriggerSequence();
+            yield return base.PreSuccessfulTriggerSequence();
             Vector3 midpoint = (fleer.Slot.transform.position + moveto.transform.position) / 2f;
             Tween.Position(fleer.transform, midpoint + Vector3.up * 0.5f, 0.1f, 0f, Tween.EaseIn, Tween.LoopType.None, null, null, true);
             yield return Singleton<BoardManager>.Instance.AssignCardToSlot(fleer, moveto, 0.1f, null, true);

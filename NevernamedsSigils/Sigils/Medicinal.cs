@@ -67,23 +67,25 @@ namespace NevernamedsSigils
                             targCard.HealDamage(Mathf.Min(2, (targCard.MaxHealth - targCard.Health)));
                         }
 
-                        CardModificationInfo cardModificationInfo = new CardModificationInfo();
-                        foreach (Ability innateAbility in targCard.Info.abilities)
+                        for (int i = targCard.Info.abilities.Count - 1;i >= 0;i--)
                         {
-                            CheckAndMaybeRemoveAbility(targCard, innateAbility);
+                            CheckAndMaybeRemoveAbility(targCard, targCard.Info.abilities[i]);
+
                         }
-                       foreach (CardModificationInfo modinf in targCard.temporaryMods)
+                        for (int j = targCard.temporaryMods.Count - 1; j >= 0;j--)
                         {
-                            foreach (Ability modability in modinf.abilities)
+                            CardModificationInfo inst = targCard.temporaryMods[j];
+                            for (int j2 = inst.abilities.Count - 1; j2 >= 0; j2--)
                             {
-                                CheckAndMaybeRemoveAbility(targCard, modability);
+                                CheckAndMaybeRemoveAbility(targCard, inst.abilities[j2]);
                             }
                         }
-                        foreach (CardModificationInfo addedinf in targCard.Info.mods)
+                        for (int k = targCard.Info.mods.Count - 1; k >= 0; k--)
                         {
-                            foreach (Ability addability in addedinf.abilities)
+                            CardModificationInfo inst = targCard.Info.mods[k];
+                            for (int k2 = inst.abilities.Count - 1; k2 >= 0; k2--)
                             {
-                                CheckAndMaybeRemoveAbility(targCard, addability);
+                                CheckAndMaybeRemoveAbility(targCard, inst.abilities[k2]);
                             }
                         }
                     }

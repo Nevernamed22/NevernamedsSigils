@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using Sirenix;
+using InscryptionAPI.Card;
 
 namespace NevernamedsSigils
 {
@@ -37,7 +38,19 @@ namespace NevernamedsSigils
         {
             get
             {
-                return CardLoader.GetCardByName("SigilNevernamed RemoteController");
+                string cardIdentifier = "SigilNevernamed RemoteController";
+                switch (Tools.GetActAsInt())
+                {
+                    case 1:
+                        cardIdentifier = "SigilNevernamed CarrotOnAStick";
+                        break;
+                    case 4:
+                        cardIdentifier = "SigilNevernamed MindController";
+                        break;
+                }
+                if (base.Card.Info.GetExtendedProperty("RemoteControlledControllerOverride") != null) { cardIdentifier = base.Card.Info.GetExtendedProperty("RemoteControlledControllerOverride"); }
+
+                return CardLoader.GetCardByName(cardIdentifier);
             }
         }
         public override List<CardModificationInfo> CardToDrawTempMods
@@ -77,7 +90,7 @@ namespace NevernamedsSigils
         }
         public override bool RespondsToOtherCardDealtDamage(PlayableCard attacker, int amount, PlayableCard target)
         {
-            return attacker != null && target.OpponentCard == base.Card.OpponentCard && base.Card.OnBoard && attacker.Health > 0 && target.Info.name == "SigilNevernamed RemoteController";
+            return attacker != null && target.OpponentCard == base.Card.OpponentCard && base.Card.OnBoard && attacker.Health > 0 && (target.Info.GetExtendedProperty("IsRemoteController") != null);
         }
         public override IEnumerator OnOtherCardDealtDamage(PlayableCard attacker, int amount, PlayableCard target)
         {

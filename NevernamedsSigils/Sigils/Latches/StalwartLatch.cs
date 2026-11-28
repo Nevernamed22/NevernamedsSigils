@@ -16,7 +16,7 @@ namespace NevernamedsSigils
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Stalwart Latch", "When [creature] perishes, its owner chooses a creature to gain the stalwart sigil.",
                       typeof(StalwartLatch),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.Part3Rulebook, Plugin.Part2Modular, AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair1 },
-                      powerLevel: 1,
+                      powerLevel: 0,
                       stackable: false,
                       opponentUsable: true,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Latches/stalwartlatch.png"),

@@ -11,7 +11,7 @@ namespace NevernamedsSigils
 {
     public class PrintWhenPowered : AbilityBehaviour
     {
-        new public static void Init()
+        public static void Init()
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Print When Powered", "If [creature] is inside a completed circuit, a gem will be created in its owners hand at the start of their turn.",
                       typeof(PrintWhenPowered),
@@ -26,7 +26,7 @@ namespace NevernamedsSigils
 
             ability = newSigil.ability;
         }
-        new public static Ability ability;
+       public static Ability ability;
         public override Ability Ability
         {
             get

@@ -98,7 +98,7 @@ namespace NevernamedsSigils
                 {
                     Ability ab = learnedAbilities[SeededRandom.Range(0, learnedAbilities.Count, base.GetRandomSeed())];
                     learnedAbilities.Remove(ab);
-                    CardInfo newClone = Tools.TrueClone(base.Card.Info);
+                    CardInfo newClone = CardTools.TrueClone(base.Card.Info);
                     newClone.Mods.Add(new CardModificationInfo(ab) { singletonId = "UpgradeSubroutineCardSelectionChoice" });
                     selectionOptions.Add(newClone);
                 }

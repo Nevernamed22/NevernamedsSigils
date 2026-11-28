@@ -19,7 +19,7 @@ namespace NevernamedsSigils
             basePixelIcon = Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/draw_pixel.png");
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Draw", "When [creature] is played, its owner draws cards equal to the number inscribed on this sigil.",
                       typeof(Draw),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.GrimoraRulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, Plugin.GrimoraModChair1 },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.GrimoraRulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, Plugin.GrimoraModChair1, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,

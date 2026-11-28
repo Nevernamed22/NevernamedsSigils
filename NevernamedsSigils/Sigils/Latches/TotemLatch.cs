@@ -34,13 +34,31 @@ namespace NevernamedsSigils
         }
         public override bool RespondsToPreDeathAnimation(bool wasSacrifice)
         {
-            return base.Card.OnBoard && RunState.Run.totems.Count > 0 && RunState.Run.totems[0] != null && RunState.Run.totems[0].ability != Ability.None;
+            if (base.Card.OpponentCard)
+            {
+                return (base.Card.OnBoard && Singleton<TurnManager>.Instance != null &&
+                Singleton<TurnManager>.Instance.opponent != null &&
+                Singleton<TurnManager>.Instance.opponent is Part1Opponent &&
+                (Singleton<TurnManager>.Instance.opponent as Part1Opponent).totem != null &&
+               (Singleton<TurnManager>.Instance.opponent as Part1Opponent).totem.TotemItemData.bottom.effectParams.ability != Ability.None);
+            }
+            else
+            {
+                return base.Card.OnBoard && RunState.Run.totems.Count > 0 && RunState.Run.totems[0] != null && RunState.Run.totems[0].ability != Ability.None;
+            }
         }
         public override Ability LatchAbility
         {
             get
             {
-                return RunState.Run.totems[0].ability;
+                if (base.Card.OpponentCard)
+                {
+                    return (Singleton<TurnManager>.Instance.opponent as Part1Opponent).totem.TotemItemData.bottom.effectParams.ability;
+                }
+                else
+                {
+                    return RunState.Run.totems[0].ability;
+                }
             }
         }
     }

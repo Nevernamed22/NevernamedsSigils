@@ -15,7 +15,7 @@ namespace NevernamedsSigils
 		{
 			StatIconInfo icon = SigilSetupUtility.MakeNewStatIcon("Health Damage", "The value represented with this sigil will be equal to it's bearer's current health.",
 			   typeof(HealthDamage),
-               categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook},
+               categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook},
 			   tex: Tools.LoadTex("NevernamedsSigils/Resources/Other/healthdamage.png"),
 			   pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelOther/healthdamage_pixel.png"),
 			   gbcDescription: "[creature]s power is equal to its health.");

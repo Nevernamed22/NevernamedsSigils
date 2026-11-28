@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Glitterheart", "While [creature] is on the board, playing a mox gem will increase its health by 1.",
                       typeof(Glitterheart),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: true,

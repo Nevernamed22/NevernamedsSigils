@@ -17,7 +17,7 @@ namespace NevernamedsSigils
 		{
 			StatIconInfo icon = SigilSetupUtility.MakeNewStatIcon("Director Of The Board", "The value represented with this sigil will be equal to the number of cards on the board, including opponent cards.",
 			   typeof(DirectorOfTheBoard),
-               categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook},
+               categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook},
 			   tex: Tools.LoadTex("NevernamedsSigils/Resources/Other/directoroftheboard.png"),
 			   pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelOther/directoroftheboard_pixel.png"),
 			   gbcDescription: "[creature]s power is equal to the total number of cards on the board, including opponent creatures.");

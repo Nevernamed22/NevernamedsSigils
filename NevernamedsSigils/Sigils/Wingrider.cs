@@ -36,7 +36,7 @@ namespace NevernamedsSigils
         }
         public bool RespondsToOtherCardResolveInHand(PlayableCard resolvingCard)
         {
-            return resolvingCard && !resolvingCard.OpponentCard && resolvingCard.HasAbility(Ability.Flying);
+            return resolvingCard && !resolvingCard.OpponentCard && (resolvingCard.HasAbility(Ability.Flying) || resolvingCard.HasAbility(TrainedFlier.ability));
         }
         public IEnumerator OnOtherCardResolveOpponentQueue(PlayableCard resolvingCard)
         {

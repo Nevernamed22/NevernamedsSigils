@@ -45,7 +45,7 @@ namespace NevernamedsSigils
             List<CardSlot> applicableSlots = base.Card.OpponentCard ? Singleton<BoardManager>.Instance.opponentSlots : Singleton<BoardManager>.Instance.playerSlots;
             foreach(CardSlot slot in applicableSlots)
             {
-                if (slot.Card && (slot.Card.Info.name.ToLower().Contains("skeleton") || slot.Card.Info.displayedName.ToLower().Contains("skeleton")) && !slot.Card.HasAbility(Ability.DoubleStrike))
+                if (slot.Card && (slot.Card.Info.name.ToLower().Contains("skeleton") || slot.Card.Info.displayedName.ToLower().Contains("skeleton") || slot.Card.Info.GetExtendedProperty("IsASkeleton") != null) && !slot.Card.HasAbility(Ability.DoubleStrike))
                 {
                     CardModificationInfo cardModificationInfo = new CardModificationInfo(Ability.DoubleStrike);
                     cardModificationInfo.singletonId = "skull_swarm";

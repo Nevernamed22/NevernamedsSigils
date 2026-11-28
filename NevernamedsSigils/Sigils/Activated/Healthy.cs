@@ -43,7 +43,7 @@ namespace NevernamedsSigils
         }
         public override IEnumerator OnUpkeep(bool playerUpkeep)
         {
-            PlayableCard stronk = Tools.GetStrongestCardOnBoard(false, false, Ability.None, true, new List<PlayableCard>() { base.Card });
+            PlayableCard stronk = CardTools.GetStrongestCardOnBoard(false, false, Ability.None, true, new List<PlayableCard>() { base.Card });
             if (stronk != null && stronk != base.Card && stronk.slot != null)
             {
                 GameObject gameObject = UnityEngine.Object.Instantiate<GameObject>(target, stronk.slot.transform);

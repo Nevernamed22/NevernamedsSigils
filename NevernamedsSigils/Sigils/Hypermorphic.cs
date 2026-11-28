@@ -42,12 +42,20 @@ namespace NevernamedsSigils
         {
             //SaveManger.SaveFile.isAct1, SaveManager.SaveFile.isisAct2, and SaveManager.SaveFile.isAct3 exist for this purpose 
 
+            if (base.Card.FaceDown)
+            {
+                base.Card.Anim.LightNegationEffect();
+                yield return new WaitForSeconds(0.1f);
+                base.Card.SetFaceDown(false, false);
+                base.Card.UpdateFaceUpOnBoardEffects();
+                yield return new WaitForSeconds(0.1f);
+            }
 
             Tribe required = Tribe.None;
             bool isRare = base.Card.Info.HasRareTagOrBackground();
             if ((base.Card.Info.temple == CardTemple.Nature) && (base.Card.Info.tribes.Count > 0) && !isRare) required = Tools.SeededRandomElement(base.Card.Info.tribes);
 
-            CardInfo orig = Tools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), isRare, required, true, new List<string>() { base.Card.Info.name });
+            CardInfo orig = CardTools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), isRare ? TriRarity.Rare : TriRarity.Common, required, true, new List<string>() { base.Card.Info.name });
             if (orig != null)
             {
                 CardInfo evolution = orig.Clone() as CardInfo;

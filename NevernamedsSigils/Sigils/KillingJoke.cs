@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Killing Joke", "While [creature] is on the board, all friendly creatures which cost an orange gem will either gain +1 power or -1 power when played.",
                       typeof(KillingJoke),
-                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,

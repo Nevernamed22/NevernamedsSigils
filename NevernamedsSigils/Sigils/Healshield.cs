@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Healshield", "If [creature] does not take damage during a turn, it will gain Armor at the start of its owner's next turn.",
                       typeof(Healshield),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.Part3Rulebook, Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.Part3Rulebook, Plugin.Part2Modular, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.Part3BuildACard, AbilityMetaCategory.BountyHunter },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: false,
@@ -36,16 +36,16 @@ namespace NevernamedsSigils
         public static void Rearmor(PlayableCard target)
         {
             target.Anim.NegationEffect(true);
+            target.Status.hiddenAbilities.Remove(Ability.DeathShield);
+            if (!target.HasAbility(Ability.DeathShield))
+            {
+                target.AddTemporaryMod(new CardModificationInfo(Ability.DeathShield));
+                if (Tools.GetActAsInt() == 3)
+                {
+                    target.Status.hiddenAbilities.Add(Ability.DeathShield);
+                }
+            }
             target.ResetShield();
-            if (Tools.GetActAsInt() != 3)
-            {
-                target.Status.hiddenAbilities.Remove(Ability.DeathShield);
-            }
-            else if (!target.HasAbility(Ability.DeathShield))
-            {
-                target.Status.hiddenAbilities.Add(Ability.DeathShield);
-            }
-            target.temporaryMods.Add(new CardModificationInfo(Ability.DeathShield));
             target.RenderCard();
         }
         public override bool RespondsToUpkeep(bool playerUpkeep)

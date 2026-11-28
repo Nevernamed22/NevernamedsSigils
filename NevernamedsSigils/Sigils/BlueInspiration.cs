@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Blue Inspiration", "While [creature] is on the board, all friendly creatures which cost a blue gem will gain a random sigil when played.",
                       typeof(BlueInspiration),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,
@@ -42,7 +42,7 @@ namespace NevernamedsSigils
         public override IEnumerator OnOtherCardResolve(PlayableCard otherCard)
         {
             yield return base.PreSuccessfulTriggerSequence();
-            otherCard.AddTemporaryMod(new CardModificationInfo(Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, otherCard, null)));
+            otherCard.AddTemporaryMod(new CardModificationInfo(SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, otherCard, null)));
             otherCard.RenderCard();
             yield break;
         }

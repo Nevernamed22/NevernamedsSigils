@@ -17,7 +17,7 @@ namespace NevernamedsSigils
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Omni Guardian", "When [creature] is played, all friendly creatures on the board gain armour.",
                       typeof(Omniguardian),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, Plugin.Part2Modular },
-                      powerLevel: 5,
+                      powerLevel: 4,
                       stackable: false,
                       opponentUsable: true,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/omniguardian.png"),

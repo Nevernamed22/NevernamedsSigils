@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Resilient", "All damage taken by [creature] is reduced to 1.",
                       typeof(Resilient),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook},
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook},
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,

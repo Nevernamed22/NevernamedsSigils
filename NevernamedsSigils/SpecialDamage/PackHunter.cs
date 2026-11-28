@@ -19,7 +19,7 @@ namespace NevernamedsSigils
                typeof(PackHunter),
                categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook },
                tex: Tools.LoadTex("NevernamedsSigils/Resources/Other/packhunter.png"),
-               pixelTex: null,
+               pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelOther/packhunter_pixel.png"),
                gbcDescription: "[creature]s power is equal to the number of canine tribe creatures on the board, including opponent creatures.");
 
 

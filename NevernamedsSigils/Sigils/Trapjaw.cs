@@ -1,6 +1,7 @@
 ﻿using APIPlugin;
 using DiskCardGame;
 using InscryptionAPI.Card;
+using InscryptionAPI.Triggers;
 using Pixelplacement;
 using System;
 using System.Collections;
@@ -26,7 +27,7 @@ namespace NevernamedsSigils
             Trapjaw.ability = newSigil.ability;
         }
         public static Ability ability;
-
+        
         public override Ability Ability
         {
             get

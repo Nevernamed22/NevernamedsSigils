@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Writhe", "When [creature] perishes, it will attack all opposing spaces for 1 damage.",
                       typeof(Writhe),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.GrimoraRulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,

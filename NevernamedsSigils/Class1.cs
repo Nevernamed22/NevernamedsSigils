@@ -23,7 +23,7 @@ namespace NevernamedsSigils
     {
         public const string PluginGuid = "nevernamed.inscryption.sigils";
         private const string PluginName = "NevernamedsSigils";
-        private const string PluginVersion = "1.10.0.0";
+        private const string PluginVersion = "1.17.3.0";
 
         public static AssetBundle bundle;
         private void Awake()
@@ -41,6 +41,8 @@ namespace NevernamedsSigils
 
 
             NevernamedsTribes.InitTribes();
+
+            //Aesthetic Effects
             CustomAppearances.Init();
             CustomDeathcardPortrait.InitialiseDictionaries();
 
@@ -365,6 +367,17 @@ namespace NevernamedsSigils
             BlastResistant.Init();
             Lanky.Init();
             PeerPressure.Init();
+            Mycology.Init();
+            RaiseUndead.Init();
+            GrowthFactor.Init();
+            Talons.Init();
+            Shuffle.Init();
+            Rapid.Init();
+            Ambidextrous.Init();
+            Resistance.Init();
+            DigDeep.Init();
+            Reflexive.Init();
+            Startled.Init();
 
             //LATCH SIGILS
             WaterborneLatch.Init();
@@ -372,7 +385,7 @@ namespace NevernamedsSigils
             BurningLatch.Init();
             BurrowerLatch.Init();
             WeirdLatch.Init();
-            NullLatch.Init(); 
+            NullLatch.Init();
             FrailLatch.Init();
             HaunterLatch.Init();
             OverclockedLatch.Init();
@@ -381,15 +394,15 @@ namespace NevernamedsSigils
             AnnoyingLatch.Init();
             SniperLatch.Init();
             StalwartLatch.Init();
-            TotemLatch.Init(); 
+            TotemLatch.Init();
 
-            //CONDUIT SIGILS
-            //Act 1 "Bonds"
+            //BOND SIGILS
             MeaninglessBond.Init();
             FriendshipBond.Init();
             TenderBond.Init();
             BillowingBond.Init();
-            //Other Conduits
+
+            //CONDUIT SIGILS
             GraveConduit.Init();
             StimConduit.Init();
             LootConduit.Init();
@@ -414,6 +427,7 @@ namespace NevernamedsSigils
             PrintWhenPowered.Init();
             ScavengeWhenPowered.Init();
             StimulateWhenPowered.Init();
+            CircuitDependant.Init();
 
             //ACTIVATED SIGILS
             Fetch.Init();
@@ -441,6 +455,7 @@ namespace NevernamedsSigils
             ExaltedRune.Init();
             DeckDrain.Init();
             Healthy.Init();
+            Mutate.Init();
 
             //VARIABLE STATS
             AntPlusTwo.Init();
@@ -493,11 +508,17 @@ namespace NevernamedsSigils
             PoopDeck.Init();
             PackRatEater.Init();
             InherentFledgling.Init();
+            OpposedShifter.Init();
+            UnopposedShifter.Init();
+
+            //AESTHETIC ONLY TRIGGERED ABILITIES
+            ReactiveAudioBehaviour.Init();
 
             Cards.Init();
             FaceToFaceCardsInit.Init();
             Act2ItemCards.Init();
 
+            CardManager.BaseGameCards.CardByName("!MYCOCARD_BASE").SetPixelPortrait(Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/mycobot_pixel.png"));
             CardManager.ModifyCardList += delegate (List<CardInfo> cards)
             {
                 foreach (CardInfo card in cards.Where(c => c.GetExtendedProperty("PreventBones") != null))
@@ -520,6 +541,10 @@ namespace NevernamedsSigils
             };
             AbilityManager.ModifyAbilityList += delegate (List<FullAbility> abilities)
             {
+                foreach (FullAbility ab in abilities)
+                {
+                    if (ab.Id == Ability.HydraEgg) { ab.SetGBCTriggerText("[creature] hatches into a greater form!"); }
+                }
                 return abilities;
             };
         }

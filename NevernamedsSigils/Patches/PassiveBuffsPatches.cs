@@ -61,11 +61,11 @@ namespace NevernamedsSigils
                 if (__instance.HasAbility(Spurred.ability) == true && __instance.Info != null && __instance.GetComponent<Spurred>() != null && __instance?.slot?.opposingSlot?.Card != null) { __result += __instance.GetComponent<Spurred>().BuffAmount; }
                 if (__instance.slot.Index == 0 || __instance.slot.Index == (__instance.OpponentCard ? BoardManager.Instance.GetSlots(true).Count - 1 : BoardManager.Instance.GetSlots(false).Count - 1))
                 {
-                    __result += Tools.GetNumberOfSigilOnBoard(!__instance.OpponentCard, EspritDeCorp.ability);
+                    __result += SigilTools.GetNumberOfSigilOnBoard(!__instance.OpponentCard, EspritDeCorp.ability);
                 }
                 if (__instance.HasAbility(Reflective.ability) && __instance?.slot?.opposingSlot?.Card != null) { __result += (int)__instance?.slot?.opposingSlot?.Card.Attack; }
 
-                if (__instance.Info.gemsCost.Contains(GemType.Orange)) { __result += Tools.GetNumberOfSigilOnBoard(!__instance.OpponentCard, OrangeInspiration.ability); }
+                if (__instance.Info.gemsCost.Contains(GemType.Orange)) { __result += SigilTools.GetNumberOfSigilOnBoard(!__instance.OpponentCard, OrangeInspiration.ability); }
                 CardSlot toRight2 = Singleton<BoardManager>.Instance.GetAdjacent(__instance.Slot, false); ;
                 if (toRight2 && toRight2.Card && toRight2.Card.HasAbility(UnbalancedLeadership.ability)) { __result += 2; }
 

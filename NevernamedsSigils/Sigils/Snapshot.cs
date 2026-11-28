@@ -61,11 +61,11 @@ namespace NevernamedsSigils
             if (Tools.GetActAsInt() == 1)
             {
                 AudioController.Instance.PlaySound2D("glitch_error", MixerGroup.TableObjectsSFX, 1f, 0f, null, null, null, null, false);
-            Tools.ClearBoard(new List<CardSlot>() { base.Card.slot }, true, true);
+                CardTools.ClearBoard(new List<CardSlot>() { base.Card.slot }, true, true);
             }
             else
             {
-            Tools.ClearBoard(new List<CardSlot>() { base.Card.slot }, true, false);
+            CardTools.ClearBoard(new List<CardSlot>() { base.Card.slot }, true, false);
             }
             yield return new WaitForSeconds(0.2f);
             yield return ApplySlotStates(snapshot.playerSlots, Singleton<BoardManager>.Instance.PlayerSlotsCopy);

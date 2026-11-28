@@ -58,7 +58,7 @@ namespace NevernamedsSigils
                         if (Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) == null))
                         {
                             yield return base.PreSuccessfulTriggerSequence();
-                            PlayableCard playableCard = CardSpawner.SpawnPlayableCard(Tools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), false, Tribe.None, false).Clone() as CardInfo);
+                            PlayableCard playableCard = CardSpawner.SpawnPlayableCard(CardTools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), TriRarity.Common, Tribe.None, false).Clone() as CardInfo);
                             playableCard.SetIsOpponentCard(true);
                             Singleton<TurnManager>.Instance.Opponent.ModifyQueuedCard(playableCard);
 

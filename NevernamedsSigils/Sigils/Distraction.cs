@@ -19,7 +19,7 @@ namespace NevernamedsSigils
             basePixelIcon = Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/distraction_pixel.png");
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Distraction", "When [creature] would be struck, a distraction is left in its place and [creature] moves to the right.",
                       typeof(Distraction),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: true,

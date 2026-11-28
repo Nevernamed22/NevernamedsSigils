@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Coward", "When [creature] is targeted, it will leap out of the way.",
                       typeof(Coward),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.GrimoraModChair1, Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular,  AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair1, Plugin.Part2Modular, AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 1,
                       stackable: false,
                       opponentUsable: true,

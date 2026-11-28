@@ -17,7 +17,7 @@ namespace NevernamedsSigils
         {
             StatIconInfo icon = SigilSetupUtility.MakeNewStatIcon("Boned", "The value represented with this sigil will be equal to the number of bones the owner possessed when the bearer was placed. Does not fluctuate with bone count changes post placement.",
                typeof(Boned),
-               categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook },
+               categories: new List<AbilityMetaCategory>() { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.GrimoraRulebook },
                tex: Tools.LoadTex("NevernamedsSigils/Resources/Other/boned.png"),
                pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelOther/boned_pixel.png"),
                isForHealth: true,

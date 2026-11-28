@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using Sirenix;
+using InscryptionAPI.Card;
 
 namespace NevernamedsSigils
 {
@@ -39,7 +40,9 @@ namespace NevernamedsSigils
             {
                 CardInfo obelisk = null;
 
-                List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.HasTrait(NevernamedsTraits.Obelisk));
+                string propertyToCheckFor = "ObeliskForMason";
+                if (base.Card.Info.GetExtendedProperty("MasonCustomPoolIdentifier") != null) { propertyToCheckFor = base.Card.Info.GetExtendedProperty("MasonCustomPoolIdentifier"); }
+                List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.GetExtendedProperty(propertyToCheckFor) != null);
                 if (cards != null && cards.Count > 0)
                 {
                     obelisk = Tools.SeededRandomElement(cards);

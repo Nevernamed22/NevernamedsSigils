@@ -14,7 +14,7 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Kindred", "When [creature] is played, random common creatures of the same tribe will be played for free to its left and right.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Kindred", "When [creature] is played, random creatures of the same tribe will be played for free to its left and right.",
                       typeof(Kindred),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
                       powerLevel: 5,
@@ -33,12 +33,20 @@ namespace NevernamedsSigils
             }
         }
         public static Ability ability;
-        int seedDifferentiator = 1;
+        public static int seedDifferentiator = 1;
         private IEnumerator SpawnCardOnSlot(CardSlot slot)
         {
             Tribe required = Tribe.None;
             if ((base.Card.Info.temple == CardTemple.Nature) && (base.Card.Info.tribes.Count > 0)) required = Tools.SeededRandomElement(base.Card.Info.tribes, Tools.GetRandomSeed() + seedDifferentiator);
-            CardInfo cardToSpawn = Tools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), false, required, false).Clone() as CardInfo;
+
+            List<string> excludedCards = new List<string>();
+            if (base.Card.Info.GetExtendedProperty("KindredCannotSpawnSelf") != null) { excludedCards.Add(base.Card.Info.name); }
+
+            TriRarity rar = TriRarity.Common;
+            if (base.Card.Info.GetExtendedProperty("KindredSpawnsRare") != null) { rar = TriRarity.Rare; }
+            if (base.Card.Info.GetExtendedProperty("KindredIgnoresRarity") != null) { rar = TriRarity.Undecided; }
+
+            CardInfo cardToSpawn = CardTools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), rar, required, false, excludedCards, seedDifferentiator).Clone() as CardInfo;
             cardToSpawn.Mods.Add(base.Card.CondenseMods(new List<Ability>() { Kindred.ability }));
             yield return Singleton<BoardManager>.Instance.CreateCardInSlot(cardToSpawn, slot, 0.15f, true);
             seedDifferentiator++;

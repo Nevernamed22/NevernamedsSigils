@@ -44,7 +44,7 @@ namespace NevernamedsSigils
             target = Tools.GetActAsInt()== 3 ?  Tools.act3holotarget : Tools.act1holotarget; 
             if (base.Card.OpponentCard)
             {
-                PlayableCard strongest = Tools.GetStrongestCardOnBoard(true);
+                PlayableCard strongest = CardTools.GetStrongestCardOnBoard(true);
                 CardSlot slot = strongest != null ? strongest.Slot : null;
                 if (slot != null)
                 {

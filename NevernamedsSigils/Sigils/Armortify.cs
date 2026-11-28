@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Armortify", "When [creature] attacks an opposing creature and it perishes, this card gains the armored sigil.",
                       typeof(Armortify),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.Part3Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.Part3BuildACard, AbilityMetaCategory.BountyHunter },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: true,
@@ -36,15 +36,16 @@ namespace NevernamedsSigils
         public static void Rearmor(PlayableCard target)
         {
             target.Anim.NegationEffect(true);
-            if (Tools.GetActAsInt() == 1)
+            target.Status.hiddenAbilities.Remove(Ability.DeathShield);
+            if (!target.HasAbility(Ability.DeathShield))
             {
-                target.Status.hiddenAbilities.Remove(Ability.DeathShield);
+                target.AddTemporaryMod(new CardModificationInfo(Ability.DeathShield));
+                if (Tools.GetActAsInt() == 3)
+                {
+                    target.Status.hiddenAbilities.Add(Ability.DeathShield);
+                }
             }
-            else if (!target.HasAbility(Ability.DeathShield))
-            {
-                target.Status.hiddenAbilities.Add(Ability.DeathShield);
-            }
-            target.AddTemporaryMod(new CardModificationInfo(Ability.DeathShield));
+            target.ResetShield();
             target.RenderCard();
         }
         public override bool RespondsToOtherCardDie(PlayableCard card, CardSlot deathSlot, bool fromCombat, PlayableCard killer)

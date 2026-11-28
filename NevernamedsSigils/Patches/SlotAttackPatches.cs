@@ -85,12 +85,12 @@ namespace NevernamedsSigils
 
                     if (attackingSlot.Card.HasAbility(TrophyHunter.ability) || Singleton<BoardManager>.Instance.AllSlots.Find(x => (x.IsPlayerSlot == card.IsPlayerCard()) && x.Card && x.Card.HasAbility(Telepathic.ability)))
                     {
-                        PlayableCard target = Tools.GetStrongestCardOnBoard(!card.slot.IsPlayerSlot);
+                        PlayableCard target = CardTools.GetStrongestCardOnBoard(!card.slot.IsPlayerSlot);
                         if (target && target.slot) opposingSlot = target.slot;
                     }
                     else if (attackingSlot.Card.HasAbility(Bully.ability))
                     {
-                        PlayableCard target = Tools.GetStrongestCardOnBoard(!card.slot.IsPlayerSlot, true);
+                        PlayableCard target = CardTools.GetStrongestCardOnBoard(!card.slot.IsPlayerSlot, true);
                         if (target && target.slot) opposingSlot = target.slot;
                     }
                     else if (attackingSlot.Card.HasAbility(HomeRun.ability) && attackingSlot.Card.GetComponent<HomeRun>())

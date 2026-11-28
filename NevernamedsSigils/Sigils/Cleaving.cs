@@ -91,7 +91,7 @@ namespace NevernamedsSigils
                 int iterator = 2;
                 foreach (Ability checking in abilities)
                 {
-                    if (iterator.isEven()) { removeFromBehind.Add(checking); }
+                    if (iterator.IsEven()) { removeFromBehind.Add(checking); }
                     else { removeFromOrig.Add(checking); }
                     iterator++;
                 }

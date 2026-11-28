@@ -17,7 +17,7 @@ namespace NevernamedsSigils
 		{
 			StatIconInfo icon = SigilSetupUtility.MakeNewStatIcon("Magicke Power", "The value represented with this sigil is equal to the number of sigils this card has removed with the Bleach Sigil or Artistic License Sigil.",
 			   typeof(MagickePower),
-			   categories: new List<AbilityMetaCategory>() {  },
+			   categories: new List<AbilityMetaCategory>() {  AbilityMetaCategory.MagnificusRulebook },
 			   tex: Tools.LoadTex("NevernamedsSigils/Resources/Other/magickepower.png"),
 			   pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelOther/magickepower_pixel.png"),
 			   gbcDescription: "[creature]s power is equal to the number of sigils it has removed with the Bleach Sigil or Artistic License Sigil.");

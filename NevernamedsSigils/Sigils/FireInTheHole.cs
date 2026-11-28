@@ -45,7 +45,7 @@ namespace NevernamedsSigils
             if (target == null) { target = ResourceBank.Get<GameObject>("Prefabs/Cards/SpecificCardModels/CannonTargetIcon"); }
             if (base.Card.OpponentCard)
             {
-                PlayableCard strongest = Tools.GetStrongestCardOnBoard(true);
+                PlayableCard strongest = CardTools.GetStrongestCardOnBoard(true);
                 CardSlot slot = strongest != null ? strongest.Slot : Tools.SeededRandomElement(Singleton<BoardManager>.Instance.playerSlots);
                 if (Tools.GetActAsInt() == 1)
                 {

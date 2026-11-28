@@ -8,6 +8,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
+using static InscryptionAPI.Slots.SlotModificationManager;
 
 namespace NevernamedsSigils
 {
@@ -17,7 +18,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Blood Artist", "Every three cards which perish by combat while [creature] is on the board, [creature] will give it's owner a deathcard constructed from the cost, stats, and sigils of those creatures.",
                       typeof(BloodArtist),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,
@@ -173,15 +174,15 @@ namespace NevernamedsSigils
                     yield return new WaitForSeconds(0.15f);
                 }
 
-
                 yield return base.PreSuccessfulTriggerSequence();
-                if (Tools.GetActAsInt() == 2)
+
+                if (Tools.GetActAsInt() == 2) //Act 2 Amalgams
                 {
                     if (base.Card.OpponentCard)
                     {
                         if (Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) == null))
                         {
-                            PlayableCard playableCard = Tools.GenerateandSpawnAct2Deathcard(CardLoader.GetCardByName(abilitiesCardName), CardLoader.GetCardByName(statsCardName), CardLoader.GetCardByName(costCardName));
+                            PlayableCard playableCard = RandomisedCardHandler.GenerateAmalgamFromCards(CardLoader.GetCardByName(abilitiesCardName), CardLoader.GetCardByName(statsCardName), CardLoader.GetCardByName(costCardName));
                             playableCard.SetIsOpponentCard(true);
                             Singleton<TurnManager>.Instance.Opponent.ModifyQueuedCard(playableCard);
 
@@ -192,10 +193,12 @@ namespace NevernamedsSigils
                     }
                     else
                     {
-                        yield return Tools.GenerateandGiveAct2Deathcard(CardLoader.GetCardByName(abilitiesCardName), CardLoader.GetCardByName(statsCardName), CardLoader.GetCardByName(costCardName));
+                        PlayableCard playableCard = RandomisedCardHandler.GenerateAmalgamFromCards(CardLoader.GetCardByName(abilitiesCardName), CardLoader.GetCardByName(statsCardName), CardLoader.GetCardByName(costCardName));
+                        yield return Singleton<PlayerHand>.Instance.AddCardToHand(playableCard, Singleton<CardSpawner>.Instance.spawnedPositionOffset, 0f);
+                        yield return new WaitForSeconds(0.45f);
                     }
                 }
-                else
+                else // Other Acts
                 {
                     if (base.Card.OpponentCard)
                     {

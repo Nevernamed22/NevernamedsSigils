@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Antimagic", "Any mox gems played while [creature] is on the board will immediately perish. [creature] will move to the position of the destroyed gem, gain 1 health, and immediately attack.",
                       typeof(Antimagic),
-                      categories: new List<AbilityMetaCategory> {  },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook  },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: false,

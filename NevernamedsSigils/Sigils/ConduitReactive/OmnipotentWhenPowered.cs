@@ -12,11 +12,11 @@ namespace NevernamedsSigils
 {
     public class OmnipotentWhenPowered : ExtendedAbilityBehaviour
     {
-        new public static void Init()
+        public static void Init()
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Omnipotent When Powered", "If [creature] is within a circuit, it will strike every opposing space containing a card when it attacks. [creature] will strike directly if no creatures oppose it, or if it is not in a circuit.",
                       typeof(OmnipotentWhenPowered),
-                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular },
+                      categories: new List<AbilityMetaCategory> { Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,
@@ -26,7 +26,7 @@ namespace NevernamedsSigils
 
             ability = newSigil.ability;
         }
-        new public static Ability ability;
+        public static Ability ability;
         public override Ability Ability
         {
             get

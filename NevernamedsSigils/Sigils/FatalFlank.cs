@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Fatal Flank", "When [creature] perishes to combat, it creates a specific creature in all empty adjacent slots.",
                       typeof(FatalFlank),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair2, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.Part3BuildACard },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: true,
@@ -38,7 +38,19 @@ namespace NevernamedsSigils
         {
             get
             {
-                CardInfo flanker = (base.Card.Info.GetExtendedProperty("FatalFlankOverride") != null) ? CardLoader.GetCardByName(base.Card.Info.GetExtendedProperty("FatalFlankOverride")) : CardLoader.GetCardByName("SigilNevernamed UnnaturalCreature");
+                string cardIdentifier = "SigilNevernamed UnnaturalCreature";
+                switch (Tools.GetActAsInt())
+                {
+                    case 3:
+                        cardIdentifier = "SigilNevernamed UnnaturalContraption";
+                        break;
+                    case 4:
+                        cardIdentifier = "SigilNevernamed UnnaturalCadaver";
+                        break;
+                }
+                if (base.Card.Info.GetExtendedProperty("FatalFlankOverride") != null) { cardIdentifier = base.Card.Info.GetExtendedProperty("FatalFlankOverride"); }
+
+                CardInfo flanker = CardLoader.GetCardByName(cardIdentifier);
                 flanker.Mods.Add(base.Card.CondenseMods(new List<Ability>() { FatalFlank.ability }));
                 return flanker;
             }

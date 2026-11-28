@@ -42,16 +42,16 @@ namespace NevernamedsSigils
             base.Card.Anim.LightNegationEffect();
             if (Tools.GetActAsInt() == 2)
             {
-                CardInfo randomcard = Tools.GetRandomCardOfTempleAndQuality(
+                CardInfo randomcard = CardTools.GetRandomCardOfTempleAndQuality(
                     Tools.SeededRandomElement(new List<CardTemple>() { CardTemple.Nature, CardTemple.Tech, CardTemple.Undead, CardTemple.Wizard }),
-                    2, false, Tribe.None, false);
+                    2, TriRarity.Common, Tribe.None, false);
 
                 int inc = 1;
                 while (randomcard.SpecialAbilities.Contains(SpecialTriggeredAbility.RandomCard))
                 {
-                    randomcard = Tools.GetRandomCardOfTempleAndQuality(
+                    randomcard = CardTools.GetRandomCardOfTempleAndQuality(
                 Tools.SeededRandomElement(new List<CardTemple>() { CardTemple.Nature, CardTemple.Tech, CardTemple.Undead, CardTemple.Wizard }),
-                2, false, Tribe.None, false, null, inc);
+                2, TriRarity.Common, Tribe.None, false, null, inc);
                     inc++;
                 }
 
@@ -60,16 +60,16 @@ namespace NevernamedsSigils
             }
             else if (Tools.GetActAsInt() == 3)
             {
-                CardInfo randomcard = Tools.GetRandomCardOfTempleAndQuality(
+                CardInfo randomcard = CardTools.GetRandomCardOfTempleAndQuality(
                     CardTemple.Tech,
-                    3, false, Tribe.None, false);
+                    3, TriRarity.Common, Tribe.None, false);
 
                 int inc = 1;
                 while (randomcard.SpecialAbilities.Contains(SpecialTriggeredAbility.RandomCard))
                 {
-                   randomcard = Tools.GetRandomCardOfTempleAndQuality(
+                   randomcard = CardTools.GetRandomCardOfTempleAndQuality(
                     CardTemple.Tech,
-                    3, false, Tribe.None, false, null, inc);
+                    3, TriRarity.Common, Tribe.None, false, null, inc);
                     inc++;
                 }
 
@@ -79,16 +79,16 @@ namespace NevernamedsSigils
             }
             else
             {
-                CardInfo randomcard = Tools.GetRandomCardOfTempleAndQuality(
+                CardInfo randomcard = CardTools.GetRandomCardOfTempleAndQuality(
                     CardTemple.Undead,
-                    4, false, Tribe.None, false);
+                    4, TriRarity.Common, Tribe.None, false);
 
                 int inc = 1;
                 while (randomcard.SpecialAbilities.Contains(SpecialTriggeredAbility.RandomCard))
                 {
-                    randomcard = Tools.GetRandomCardOfTempleAndQuality(
+                    randomcard = CardTools.GetRandomCardOfTempleAndQuality(
                      CardTemple.Undead,
-                     4, false, Tribe.None, false, null, inc);
+                     4, TriRarity.Common, Tribe.None, false, null, inc);
                     inc++;
                 }
 

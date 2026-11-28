@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Orange Inspiration", "While [creature] is on the board, all friendly cards which cost an orange gem gain +1 power.",
                       typeof(OrangeInspiration),
-                      categories: new List<AbilityMetaCategory> {  },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook  },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,

@@ -29,7 +29,7 @@ namespace NevernamedsSigils
               appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() {
                    CardAppearanceBehaviour.Appearance.RareCardBackground },
               defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/FaceToFace/angler.png"),
-             emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/FaceToFace/angler_emission.png")).SetExtendedProperty("GiftBearerCustomPoolIdentifier", "FishbotFishPool");
+             emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/FaceToFace/angler_emission.png")).SetExtendedProperty("GiftBearerCustomPoolIdentifier", "FishbotFishPoolSigilarium");
 
             SigilSetupUtility.NewCard("SigilNevernamed Trader", "Trader", 2, 2,
                new List<CardMetaCategory> { }, CardTemple.Nature, description: "",
@@ -211,6 +211,51 @@ namespace NevernamedsSigils
                appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>()
                {
                });
+
+
+            //Cards for Fishbot
+            CardInfo morefish = SigilSetupUtility.NewCard("SigilNevernamed MoreFish",
+                  "More Fish",
+                  0,
+                  1,
+                  new List<CardMetaCategory> { },
+                  CardTemple.Nature,
+                  bonesCost: 3,
+                  description: "The bloated, everpregnant guppy... it always contains more fish...",
+                  defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/morefish.png"),
+                 emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/morefish_emission.png"),
+                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.RareCardBackground },
+                 abilities: new List<Ability>() { GiftBearerCustom.ability }
+                  ).SetExtendedProperty("GiftBearerCustomPoolIdentifier", "FishbotFishPoolSigilarium");
+            morefish.SetExtendedProperty("FishbotFishPoolSigilarium", "true");
+
+            SigilSetupUtility.NewCard("SigilNevernamed BadFish",
+                  "Bad Fish",
+                  0,
+                  1,
+                  new List<CardMetaCategory> { },
+                  CardTemple.Nature,
+                  bonesCost: 3,
+                  description: "",
+                  defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/badfish.png"),
+                 emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/badfish_emission.png"),
+                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.RareCardBackground },
+                 abilities: new List<Ability>() { Ability.BuffEnemy, Ability.Brittle }
+                  ).SetExtendedProperty("FishbotFishPoolSigilarium", "true");
+
+            SigilSetupUtility.NewCard("SigilNevernamed GoodFish",
+                  "Good Fish",
+                  2,
+                  2,
+                  new List<CardMetaCategory> { },
+                  CardTemple.Nature,
+                  description: "",
+                  bonesCost: 6,
+                  defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/goodfish.png"),
+                 emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/goodfish_emission.png"),
+                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.RareCardBackground },
+                 abilities: new List<Ability>() { Ability.Reach, Ability.Sentry, Ability.Sharp, Ability.Sniper }
+                  ).SetExtendedProperty("FishbotFishPoolSigilarium", "true");
         }
     }
 }

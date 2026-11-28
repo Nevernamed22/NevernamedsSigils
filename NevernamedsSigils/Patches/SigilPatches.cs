@@ -39,7 +39,7 @@ namespace NevernamedsSigils
                 if (SaveManager.SaveFile.IsPart1)
                 {
                     List<CardInfo> cards = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.GetExtendedProperty("ValidSquidTentacleAct1") != null);
-                    foreach(CardInfo c in cards) { tentacles.Add(c.name); }
+                    foreach (CardInfo c in cards) { tentacles.Add(c.name); }
                 }
                 else if (SaveManager.SaveFile.IsPart2)
                 {
@@ -57,4 +57,6 @@ namespace NevernamedsSigils
             return true;
         }
     }
+
+
 }

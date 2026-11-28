@@ -53,7 +53,7 @@ namespace NevernamedsSigils
             if (Tools.GetActAsInt() == 2)
             {
                 SpriteRenderer rende = floater.AddComponent<SpriteRenderer>();
-                rende.sprite = Tools.ConvertTexToSprite(tex as Texture2D);
+                rende.sprite = TexTools.ConvertTexToSprite(tex as Texture2D);
                 rende.enabled = true;
 
                 floater.transform.position = slot.transform.position + new Vector3(0, -0.28f, 0);

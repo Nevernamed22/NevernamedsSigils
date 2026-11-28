@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Immaculate Form", "While [creature] is on the board, the gems cost of all friendly creatures is reduced by 2 gems.",
                       typeof(ImmaculateForm),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,

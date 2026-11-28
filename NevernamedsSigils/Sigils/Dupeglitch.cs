@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Dupeglitch", "When [creature] is played, you may search your deck for any card and create a duplicate of it in your hand.",
                       typeof(Dupeglitch),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.GrimoraRulebook },
                       powerLevel: 5,
                       stackable: false,
                       opponentUsable: false,
@@ -38,7 +38,7 @@ namespace NevernamedsSigils
         }
         public override IEnumerator OnResolveOnBoard()
         {
-            List<CardInfo> cards = Tools.CloneAllCardsInDeck();
+            List<CardInfo> cards = CardTools.CloneAllCardsInDeck();
             if (cards.Count > 0)
             {
                 yield return base.PreSuccessfulTriggerSequence();

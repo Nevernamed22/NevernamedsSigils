@@ -21,7 +21,8 @@ namespace NevernamedsSigils
                       stackable: false,
                       opponentUsable: false,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/bloodborn.png"),
-                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/bloodborn_pixel.png"));
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/bloodborn_pixel.png"),
+                      triggerText: "[creature] twists into a new form...");
 
             BloodBorn.ability = newSigil.ability;
         }

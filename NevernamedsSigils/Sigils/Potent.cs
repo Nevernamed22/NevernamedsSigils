@@ -39,7 +39,7 @@ namespace NevernamedsSigils
         public override IEnumerator OnSacrifice()
         {
             yield return base.PreSuccessfulTriggerSequence();
-            CardModificationInfo mod = new CardModificationInfo() { abilities = new List<Ability>() { Tools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null) }, fromCardMerge = Tools.GetActAsInt() == 1 };
+            CardModificationInfo mod = new CardModificationInfo() { abilities = new List<Ability>() { SigilTools.GetModularSigilForActAndCard(Tools.GetActAsInt(), 0, 5, base.Card, null) }, fromCardMerge = Tools.GetActAsInt() == 1 };
             Singleton<BoardManager>.Instance.CurrentSacrificeDemandingCard.AddTemporaryMod(mod);
             Singleton<BoardManager>.Instance.CurrentSacrificeDemandingCard.RenderCard();
             

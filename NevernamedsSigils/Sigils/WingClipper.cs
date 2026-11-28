@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Wing Clipper", "When [creature] is played, all opponent creatures with the Airborne sigil lose the Airborne sigil.",
                       typeof(WingClipper),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.Part3BuildACard, Plugin.GrimoraModChair1 },
+                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular, AbilityMetaCategory.Part3Rulebook, AbilityMetaCategory.Part3Modular, AbilityMetaCategory.Part3BuildACard, AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair1 },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: true,
@@ -43,13 +43,14 @@ namespace NevernamedsSigils
             List<CardSlot> slots = Singleton<BoardManager>.Instance.GetSlots(base.Card.OpponentCard);
             foreach(CardSlot slot in slots)
             {
-                if (slot.Card != null && slot.Card.HasAbility(Ability.Flying))
+                if (slot.Card != null && (slot.Card.HasAbility(Ability.Flying) || slot.Card.HasAbility(TrainedFlier.ability)))
                 {
                     yield return PreSuccessfulTriggerSequence();
                     CardModificationInfo newMod = new CardModificationInfo();
-                    newMod.negateAbilities = new List<Ability>() { Ability.Flying };
+                    newMod.negateAbilities = new List<Ability>() { Ability.Flying, TrainedFlier.ability };
                     slot.Card.AddTemporaryMod(newMod);
                     slot.Card.Status.hiddenAbilities.Add(Ability.Flying);
+                    slot.Card.Status.hiddenAbilities.Add(TrainedFlier.ability);
                     slot.Card.RenderCard();
                     slot.Card.Anim.StrongNegationEffect();
                     yield return new WaitForSeconds(0.2f);

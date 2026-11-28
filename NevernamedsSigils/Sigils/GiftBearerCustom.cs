@@ -52,15 +52,15 @@ namespace NevernamedsSigils
                     {
                         int index = SeededRandom.Range(0, cards.Count, base.GetRandomSeed());
                         CardInfo gift = cards[index].Clone() as CardInfo;
-                        gift.Mods.Add(base.Card.CondenseMods(new List<Ability>() { GiftBearerCustom.ability }));
+                        gift.Mods.Add(base.Card.CondenseMods(new List<Ability>() { GiftBearerCustom.ability, GiftWhenPoweredCustom.ability }));
                         result = gift;
                     }
                 }
                 else
                 {
-                    bool isRare = false;
-                    if (base.Card.Info.GetExtendedProperty("CustomGiftBearerSpawnsRare") != null) isRare = true;
-                    CardInfo gift = Tools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), isRare, Tribe.None, false).Clone() as CardInfo;
+                    TriRarity rarity = TriRarity.Common;
+                    if (base.Card.Info.GetExtendedProperty("CustomGiftBearerSpawnsRare") != null) rarity = TriRarity.Rare;
+                    CardInfo gift = CardTools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), rarity, Tribe.None, false).Clone() as CardInfo;
                     gift.Mods.Add(base.Card.CondenseMods(new List<Ability>() { GiftBearerCustom.ability, GiftWhenPoweredCustom.ability }));
                     result = gift;
                 }
@@ -73,7 +73,7 @@ namespace NevernamedsSigils
             {
                 if (Singleton<BoardManager>.Instance.OpponentSlotsCopy.Exists(x => Singleton<BoardManager>.Instance.GetCardQueuedForSlot(x) == null))
                 {
-                        PlayableCard playableCard = CardSpawner.SpawnPlayableCard(CardToDraw);
+                    PlayableCard playableCard = CardSpawner.SpawnPlayableCard(CardToDraw);
                     playableCard.SetIsOpponentCard(true);
                     Singleton<TurnManager>.Instance.Opponent.ModifyQueuedCard(playableCard);
 

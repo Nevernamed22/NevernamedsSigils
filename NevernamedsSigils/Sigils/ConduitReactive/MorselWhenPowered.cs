@@ -11,7 +11,7 @@ namespace NevernamedsSigils
 {
     public class MorselWhenPowered : AbilityBehaviour
     {
-        new public static void Init()
+        public static void Init()
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Morsel When Powered", "When [creature] is sacrificed while inside a completed circuit, ⁣it adds its stat values to the card it was sacrificed for.",
                       typeof(MorselWhenPowered),
@@ -25,7 +25,7 @@ namespace NevernamedsSigils
 
             ability = newSigil.ability;
         }
-        new public static Ability ability;
+         public static Ability ability;
         public override Ability Ability
         {
             get

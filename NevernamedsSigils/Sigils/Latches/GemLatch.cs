@@ -15,7 +15,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Temporarily Gemified", "[creature] has been temporarily gemified until the end of battle.",
                       typeof(TemporarilyGemified),
-                      categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part3Rulebook  },
+                      categories: new List<AbilityMetaCategory> {  },
                       powerLevel: 0,
                       stackable: false,
                       opponentUsable: false,
@@ -72,9 +72,11 @@ namespace NevernamedsSigils
                 CardInfo newInfo = target.Info.Clone() as CardInfo;
                 CardModificationInfo cardModificationInfo = new CardModificationInfo();
                 cardModificationInfo.gemify = true;
+                cardModificationInfo.negateAbilities = new List<Ability>() { TemporarilyGemified.ability };
                 newInfo.mods.Add(cardModificationInfo);
-
+                
                 target.SetInfo(newInfo);
+                target.Status.hiddenAbilities.Add(TemporarilyGemified.ability);
                 target.RenderCard();
             }
             base.OnSuccessfullyLatched(target);

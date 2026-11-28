@@ -16,7 +16,7 @@ namespace NevernamedsSigils
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Pure Heart", "When [creature] perishes, a Pinnacle Mox is created in its place.",
                       typeof(PureHeart),
-                      categories: new List<AbilityMetaCategory> { },
+                      categories: new List<AbilityMetaCategory> {  AbilityMetaCategory.MagnificusRulebook },
                       powerLevel: 4,
                       stackable: false,
                       opponentUsable: false,

@@ -11,7 +11,7 @@ namespace NevernamedsSigils
 {
     public class PoweredQuills : AbilityBehaviour
     {
-        new public static void Init()
+        public static void Init()
         {
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Powered Quills", "When [creature] is struck while inside a completed circuit, the striker is dealt 2 damage.",
                       typeof(PoweredQuills),
@@ -25,7 +25,7 @@ namespace NevernamedsSigils
 
             ability = newSigil.ability;
         }
-        new public static Ability ability;
+        public static Ability ability;
         public override Ability Ability
         {
             get

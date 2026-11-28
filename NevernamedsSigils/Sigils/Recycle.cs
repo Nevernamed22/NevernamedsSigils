@@ -14,7 +14,7 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Recycle", "While [creature] is on the board, when any friendly creature perishes by combat a special card will be created in the owners hand. The card created depends on the temple of the friendly card which perishesd.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Recycle", "While [creature] is on the board, when any friendly creature perishes by combat a special card will be created in the owners hand. The card created depends on the temple of the friendly card which perished.",
                       typeof(Recycle),
                       categories: new List<AbilityMetaCategory> { },
                       powerLevel: 5,

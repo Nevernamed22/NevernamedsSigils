@@ -42,14 +42,16 @@ namespace NevernamedsSigils
         {
             return true;
         }
+        int numActivations = 0;
         public override CardInfo CardToDraw
         {
             get
             {
                 Tribe required = Tribe.None;
-                if ((base.Card.Info.temple == CardTemple.Nature) && (base.Card.Info.tribes.Count > 0)) required = Tools.SeededRandomElement(base.Card.Info.tribes);
-                CardInfo gift = Tools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), false, required, false).Clone() as CardInfo;
+                if ((base.Card.Info.temple == CardTemple.Nature) && (base.Card.Info.tribes.Count > 0)) required = Tools.SeededRandomElement(base.Card.Info.tribes, base.GetRandomSeed());
+                CardInfo gift = CardTools.GetRandomCardOfTempleAndQuality(base.Card.Info.temple, Tools.GetActAsInt(), TriRarity.Common, required, false, null, numActivations).Clone() as CardInfo;
                 gift.Mods.Add(base.Card.CondenseMods(new List<Ability>() { KinBearer.ability }));
+                numActivations++;
                 return gift;
             }
         }

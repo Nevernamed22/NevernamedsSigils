@@ -25,19 +25,7 @@ namespace NevernamedsSigils
 
             Twister.ability = newSigil.ability;
         }
-        /*public static Dictionary<string, string> baseTransforms = new Dictionary<string, string>()
-            {
-                //Test Transformations
-
-
-                //Real ones
-                {"Nevernamed Macracantha", "Nevernamed MacracanthaBi"},
-                {"Nevernamed MacracanthaBi", "Nevernamed MacracanthaTri"},
-                {"Nevernamed MacracanthaTri", "Nevernamed Macracantha"},
-
-                {"Nevernamed MauiDolphin", "Nevernamed MauiDolphinSubmerged"},
-
-            };*/
+        
         public static Ability ability;
         public override Ability Ability
         {
@@ -46,7 +34,6 @@ namespace NevernamedsSigils
                 return ability;
             }
         }
-
         
         public override bool RespondsToTakeDamage(PlayableCard source)
         {
@@ -55,8 +42,6 @@ namespace NevernamedsSigils
 
         bool isCurrentlyStatTransformed;
         public CardModificationInfo statTransformation;
-
-
 
         public override IEnumerator OnTakeDamage(PlayableCard source)
         {
