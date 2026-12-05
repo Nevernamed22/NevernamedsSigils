@@ -23,7 +23,7 @@ namespace NevernamedsSigils
     {
         public const string PluginGuid = "nevernamed.inscryption.sigils";
         private const string PluginName = "NevernamedsSigils";
-        private const string PluginVersion = "1.17.3.0";
+        private const string PluginVersion = "1.17.4.0";
 
         public static AssetBundle bundle;
         private void Awake()

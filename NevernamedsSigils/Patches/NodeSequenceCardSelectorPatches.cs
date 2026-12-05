@@ -54,6 +54,9 @@ namespace NevernamedsSigils
             if (forAttackMod) { list.RemoveAll((CardInfo x) => x.GetExtendedProperty("BannedFromCampfireDamage") != null); }
             else { list.RemoveAll((CardInfo x) => x.GetExtendedProperty("BannedFromCampfireHealth") != null); }
 
+            List<CardInfo> deck = new List<CardInfo>(RunState.DeckList);
+            list.AddRange(new List<CardInfo>(deck.FindAll((CardInfo x) => x.GetExtendedProperty("AlwaysValidForCampfire") != null && !list.Contains(x))));
+
             __result = list;
         }
     }

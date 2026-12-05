@@ -287,4 +287,17 @@ namespace NevernamedsSigils
             __result += SigilTools.GetNumberOfSigilOnBoard(true, Ambidextrous.ability);
         }
     }
+
+    [HarmonyPatch(typeof(CardInfo))]
+    public class CostTierAdjustment
+    {
+        [HarmonyPostfix, HarmonyPatch(nameof(CardInfo.CostTier), MethodType.Getter)]
+        public static void CostTierPatch(ref CardInfo __instance, ref int __result)
+        {
+            if (__instance && __instance.GetExtendedPropertyAsInt("CostTierAdjustment") != null)
+            {
+                __result = (__result + (int)__instance.GetExtendedPropertyAsInt("CostTierAdjustment"));
+            }
+        }
+    }
 }
