@@ -37,6 +37,11 @@ namespace NevernamedsSigils
                     string altered = "DOES NOT YIELD A BONE." + " \n" + __result;
                     __result = altered;
                 }
+                if (__instance.Gemified)
+                {
+                    string altered = "GEMIFIED." + " \n" + __result;
+                    __result = altered;
+                }
                 if (__instance.GetExtendedProperty("CardAlwaysSacrificeable") != null)
                 {
                     string altered = __result.Replace(Localization.Translate("CAN'T BE SACRIFICED."), "");

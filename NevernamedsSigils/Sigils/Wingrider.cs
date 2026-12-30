@@ -40,6 +40,7 @@ namespace NevernamedsSigils
         }
         public IEnumerator OnOtherCardResolveOpponentQueue(PlayableCard resolvingCard)
         {
+            Debug.Log("Wingrider Triggered In Backlane");
             CardSlot toLeft = Singleton<BoardManager>.Instance.GetAdjacent(resolvingCard.slot, true);
             CardSlot toRight = Singleton<BoardManager>.Instance.GetAdjacent(resolvingCard.slot, false);
             if (toLeft != null && toLeft.Card == null)
@@ -56,7 +57,7 @@ namespace NevernamedsSigils
                 yield return base.PreSuccessfulTriggerSequence();
                 base.Card.QueuedSlot = null;
                 base.Card.OnPlayedFromOpponentQueue();
-                yield return Singleton<BoardManager>.Instance.ResolveCardOnBoard(base.Card, toLeft, 0.1f, null, true);
+                yield return Singleton<BoardManager>.Instance.ResolveCardOnBoard(base.Card, toRight, 0.1f, null, true);
                 Singleton<TurnManager>.Instance.Opponent.Queue.Remove(base.Card);
                 yield return base.LearnAbility(0.5f);
             }

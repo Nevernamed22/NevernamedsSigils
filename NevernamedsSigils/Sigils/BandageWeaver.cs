@@ -13,14 +13,14 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bandage Weaver", "At the end of the turn, [creature] will heal the cards to it's left and right for 1 health.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Bandage Weaver", "At the end of its owners turn, [creature] will heal the cards to its left and right for 1 health.",
                       typeof(BandageWeaver),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, Plugin.Part2Modular },
                       powerLevel: 3,
                       stackable: false,
                       opponentUsable: true,
-                      tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/bandageweaver.png"),
-                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/bandageweaver_pixel.png"));
+                      tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/bandageweaver2.png"),
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/bandageweaver2_pixel.png"));
 
             BandageWeaver.ability = newSigil.ability;
         }

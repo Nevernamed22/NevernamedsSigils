@@ -456,6 +456,25 @@ namespace NevernamedsSigils
             if (mod.abilities.Count > 0 && Tools.GetActAsInt() == 1 && !preventFromCardMerge) mod.fromCardMerge = true;
             return mod;
         }
+        public static CardModificationInfo CondenseMods(this CardInfo card, List<Ability> excludedabilities = null, bool sigilsOnly = false, CardModificationInfo existingModToCondenseOnto = null, bool preventFromCardMerge = false)
+        {
+            CardModificationInfo mod = existingModToCondenseOnto != null ? existingModToCondenseOnto : new CardModificationInfo();
+            foreach (CardModificationInfo mod2 in card.mods)
+            {
+                if (!mod2.nonCopyable)
+                {
+                    if (excludedabilities != null) mod.abilities.AddRange(mod2.abilities.FindAll((x) => !excludedabilities.Contains(x)));
+                    if (!sigilsOnly)
+                    {
+                        mod.attackAdjustment += mod2.attackAdjustment;
+                        mod.healthAdjustment += mod2.healthAdjustment;
+                    }
+                    if (mod2.gemify) mod.gemify = true;
+                }
+            }
+            if (mod.abilities.Count > 0 && Tools.GetActAsInt() == 1 && !preventFromCardMerge) mod.fromCardMerge = true;
+            return mod;
+        }
         public static List<CardInfo> CloneAllCardsInDeck()
         {
             List<CardInfo> cards = new List<CardInfo>();

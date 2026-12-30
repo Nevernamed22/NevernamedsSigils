@@ -7,6 +7,7 @@ using System.Text;
 using UnityEngine;
 using GBC;
 using InscryptionAPI.Card;
+using EasyFeedback.APIs;
 
 namespace NevernamedsSigils
 {
@@ -265,4 +266,6 @@ namespace NevernamedsSigils
             yield break;
         }
     }
+
+    
 }

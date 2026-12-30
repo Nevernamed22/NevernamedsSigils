@@ -56,6 +56,7 @@ namespace NevernamedsSigils
         public static CardAppearanceBehaviour.Appearance PixelRareBackground;
         public static CardAppearanceBehaviour.Appearance PixelGoldBackground;
         public static CardAppearanceBehaviour.Appearance PixelStaticBackground;
+        public static CardAppearanceBehaviour.Appearance PixelForcedTerrainBackground;
         //Wholly Unique
         public static CardAppearanceBehaviour.Appearance PixelGravestoneCard;
         public static CardAppearanceBehaviour.Appearance TestRedBackground;
@@ -114,6 +115,7 @@ namespace NevernamedsSigils
             PixelRareBackground = CardAppearanceBehaviourManager.Add("nevernamed.inscryption.sigils", "PixelRareBackground", typeof(PixelRareCardBackground)).Id;
             PixelGoldBackground = CardAppearanceBehaviourManager.Add("nevernamed.inscryption.sigils", "PixelGoldBackground", typeof(PixelGoldCardBackground)).Id;
             PixelStaticBackground = CardAppearanceBehaviourManager.Add("nevernamed.inscryption.sigils", "PixelStaticBackground", typeof(PixelStaticBackground)).Id;
+            PixelForcedTerrainBackground = CardAppearanceBehaviourManager.Add("nevernamed.inscryption.sigils", "PixelForcedTerrainBackground", typeof(PixelForcedTerrainBackground)).Id;
             //Wholly Unique
             PixelInstantEffectBackground = CardAppearanceBehaviourManager.Add("nevernamed.inscryption.sigils", "PixelInstantEffectBackground", typeof(PixelInstantEffectBackground)).Id;
             //Act 2 Boss Card Cardbacks

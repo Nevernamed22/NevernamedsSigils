@@ -93,7 +93,9 @@ namespace NevernamedsSigils
             yield return new WaitForSeconds(0.15f);
             base.Card.Anim.StrongNegationEffect();
             activatedThisTurn = true;
-            CardInfo toDraw = base.Card.Info.Clone() as CardInfo;
+            CardInfo toDraw = CardLoader.GetCardByName(base.Card.Info.name);
+            toDraw.mods.Add(new CardModificationInfo() { negateAbilities = new List<Ability>() { Broodfeast.ability } });
+
             foreach (CardModificationInfo inf in base.Card.Info.Mods)
             {
                 CardModificationInfo clonedmod = inf.Clone() as CardModificationInfo;

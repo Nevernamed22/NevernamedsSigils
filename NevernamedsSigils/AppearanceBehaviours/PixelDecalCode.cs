@@ -88,6 +88,11 @@ namespace NevernamedsSigils
         public static Sprite tex = Tools.GenerateAct2Portrait(Tools.LoadTex("NevernamedsSigils/Resources/Appearances/pixelstaticcardappearance.png"));
         public override Sprite OverrideBackground() { return tex; }
     }
+    public class PixelForcedTerrainBackground : PixelAppearanceBehaviour
+    {
+        public static Sprite tex = Tools.GenerateAct2Portrait(Tools.LoadTex("NevernamedsSigils/Resources/Appearances/pixelterrainback.png"));
+        public override Sprite OverrideBackground() { return tex; }
+    }
     #endregion
 
     //------------------------------------------------|| ACT 2 SCRYBE MINION DECALS

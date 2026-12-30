@@ -20,7 +20,7 @@ namespace NevernamedsSigils
                       stackable: false,
                       opponentUsable: false,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Activated/UpgradeSubroutine/upgradesubroutine_rulebook.png"),
-                      pixelTex: null,
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/Activated/upgradesubroutine_pixel.png"),
                       isActivated: true);
 
             ability = newSigil.ability;
@@ -43,7 +43,7 @@ namespace NevernamedsSigils
         {
             if (CurrentPower > 5) CurrentPower = 5;
             if (CurrentPower < 0) CurrentPower = 0;
-            if (LastSetPower != CurrentPower)
+            if (LastSetPower != CurrentPower && Tools.GetActAsInt() != 2)
             {
                 base.Card.RenderInfo.OverrideAbilityIcon(ability, icons[CurrentPower]);
                 base.Card.RenderCard();

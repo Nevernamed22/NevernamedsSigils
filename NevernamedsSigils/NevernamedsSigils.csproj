@@ -171,6 +171,7 @@
     <None Remove="Resources\Appearances\pixelrepulsivedecal.png" />
     <None Remove="Resources\Appearances\pixelsmokedecal.png" />
     <None Remove="Resources\Appearances\pixelstaticcardappearance.png" />
+    <None Remove="Resources\Appearances\pixelterrainback.png" />
     <None Remove="Resources\Appearances\pixeltombstone.png" />
     <None Remove="Resources\Appearances\pixel_card_empty_deathcard.png" />
     <None Remove="Resources\Appearances\pixel_card_empty_rare.png" />
@@ -186,6 +187,12 @@
     <None Remove="Resources\Appearances\tech_bg.png" />
     <None Remove="Resources\Appearances\waterdamagedecal_pixel.png" />
     <None Remove="Resources\Cards\annoyingdog.png" />
+    <None Remove="Resources\Cards\babyspider.png" />
+    <None Remove="Resources\Cards\babyspiderphobia.png" />
+    <None Remove="Resources\Cards\babyspiderphobia_emission.png" />
+    <None Remove="Resources\Cards\babyspiderphobia_pixel.png" />
+    <None Remove="Resources\Cards\babyspider_emission.png" />
+    <None Remove="Resources\Cards\babyspider_pixel.png" />
     <None Remove="Resources\Cards\badfish.png" />
     <None Remove="Resources\Cards\badfish_emission.png" />
     <None Remove="Resources\Cards\bud.png" />
@@ -237,6 +244,10 @@
     <None Remove="Resources\Cards\flea.png" />
     <None Remove="Resources\Cards\flea_emission.png" />
     <None Remove="Resources\Cards\flea_pixel.png" />
+    <None Remove="Resources\Cards\fox.png" />
+    <None Remove="Resources\Cards\foxkit.png" />
+    <None Remove="Resources\Cards\foxkit_emission.png" />
+    <None Remove="Resources\Cards\fox_emission.png" />
     <None Remove="Resources\Cards\goodfish.png" />
     <None Remove="Resources\Cards\goodfish_emission.png" />
     <None Remove="Resources\Cards\grimorabud.png" />
@@ -434,6 +445,7 @@
     <None Remove="Resources\Other\bluefire_particle.png" />
     <None Remove="Resources\Other\bluegems.png" />
     <None Remove="Resources\Other\boned.png" />
+    <None Remove="Resources\Other\boundlessslaughter.png" />
     <None Remove="Resources\Other\crabdance.png" />
     <None Remove="Resources\Other\crustacean_cardback.png" />
     <None Remove="Resources\Other\crustacean_tribe.png" />
@@ -536,6 +548,7 @@
     <None Remove="Resources\PixelOther\bloodandbone_pixel.png" />
     <None Remove="Resources\PixelOther\bluegems_pixel.png" />
     <None Remove="Resources\PixelOther\boned_pixel.png" />
+    <None Remove="Resources\PixelOther\boundlessslaughter_pixel.png" />
     <None Remove="Resources\PixelOther\crabdance_pixel.png" />
     <None Remove="Resources\PixelOther\damagedice_pixel.png" />
     <None Remove="Resources\PixelOther\damagescaling_pixel.png" />
@@ -583,6 +596,7 @@
     <None Remove="Resources\PixelSigils\Activated\flip_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\gorge_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\healthy_pixel.png" />
+    <None Remove="Resources\PixelSigils\Activated\mutate_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\pickyeater_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\punchingbag_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\remove_pixel.png" />
@@ -590,17 +604,21 @@
     <None Remove="Resources\PixelSigils\Activated\spellsword_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\trainedflier_pixel.png" />
     <None Remove="Resources\PixelSigils\Activated\trainedswimmer_pixel.png" />
+    <None Remove="Resources\PixelSigils\Activated\upgradesubroutine_pixel.png" />
     <None Remove="Resources\PixelSigils\aculeategrip_pixel.png" />
     <None Remove="Resources\PixelSigils\afterlife_pixel.png" />
+    <None Remove="Resources\PixelSigils\allseeing_pixel.png" />
     <None Remove="Resources\PixelSigils\allure_pixel.png" />
     <None Remove="Resources\PixelSigils\ambidextrous_pixel.png" />
     <None Remove="Resources\PixelSigils\amorphous_pixel.png" />
     <None Remove="Resources\PixelSigils\annihilation_pixel.png" />
     <None Remove="Resources\PixelSigils\antguardian_pixel.png" />
     <None Remove="Resources\PixelSigils\antimagic_pixel.png" />
+    <None Remove="Resources\PixelSigils\arachnoidbrood_pixel.png" />
     <None Remove="Resources\PixelSigils\armortify_pixel.png" />
     <None Remove="Resources\PixelSigils\artisticlicense_pixel.png" />
     <None Remove="Resources\PixelSigils\backup_pixel.png" />
+    <None Remove="Resources\PixelSigils\bandageweaver2_pixel.png" />
     <None Remove="Resources\PixelSigils\bandageweaver_pixel.png" />
     <None Remove="Resources\PixelSigils\bastion_pixel.png" />
     <None Remove="Resources\PixelSigils\batchdelete_pixel.png" />
@@ -620,6 +638,7 @@
     <None Remove="Resources\PixelSigils\bloodmagic_pixel.png" />
     <None Remove="Resources\PixelSigils\bloodrunner_pixel.png" />
     <None Remove="Resources\PixelSigils\blueinspiration_pixel.png" />
+    <None Remove="Resources\PixelSigils\bolstering_pixel.png" />
     <None Remove="Resources\PixelSigils\bombjuration_pixel.png" />
     <None Remove="Resources\PixelSigils\bombsaway_pixel.png" />
     <None Remove="Resources\PixelSigils\Bonds\billowingbond_pixel.png" />
@@ -777,6 +796,7 @@
     <None Remove="Resources\PixelSigils\frogfriend_pixel.png" />
     <None Remove="Resources\PixelSigils\gemshedder_pixel.png" />
     <None Remove="Resources\PixelSigils\gemskeptic_pixel.png" />
+    <None Remove="Resources\PixelSigils\generosity_pixel.png" />
     <None Remove="Resources\PixelSigils\giant_pixel.png" />
     <None Remove="Resources\PixelSigils\giftbearer_pixel.png" />
     <None Remove="Resources\PixelSigils\glitterheart_pixel.png" />
@@ -796,6 +816,7 @@
     <None Remove="Resources\PixelSigils\healer_pixel.png" />
     <None Remove="Resources\PixelSigils\healshield_pixel.png" />
     <None Remove="Resources\PixelSigils\herald_pixel.png" />
+    <None Remove="Resources\PixelSigils\hidden_pixel.png" />
     <None Remove="Resources\PixelSigils\highpowered_pixel.png" />
     <None Remove="Resources\PixelSigils\homerun_pixel.png" />
     <None Remove="Resources\PixelSigils\hooklineandsinker_pixel.png" />
@@ -806,6 +827,7 @@
     <None Remove="Resources\PixelSigils\immaterial_pixel.png" />
     <None Remove="Resources\PixelSigils\immortalcoil_pixel.png" />
     <None Remove="Resources\PixelSigils\incontinent_pixel.png" />
+    <None Remove="Resources\PixelSigils\infuriating_pixel.png" />
     <None Remove="Resources\PixelSigils\insectivore_pixel.png" />
     <None Remove="Resources\PixelSigils\inspiringsacrifice_pixel.png" />
     <None Remove="Resources\PixelSigils\instanteffect_pixel.png" />
@@ -840,6 +862,7 @@
     <None Remove="Resources\PixelSigils\malware_pixel.png" />
     <None Remove="Resources\PixelSigils\marcescent_pixel.png" />
     <None Remove="Resources\PixelSigils\mason_pixel.png" />
+    <None Remove="Resources\PixelSigils\masterofbone_pixel.png" />
     <None Remove="Resources\PixelSigils\mauler_pixel.png" />
     <None Remove="Resources\PixelSigils\medicinal_pixel.png" />
     <None Remove="Resources\PixelSigils\mirrific_pixel.png" />
@@ -868,6 +891,7 @@
     <None Remove="Resources\PixelSigils\piercing_pixel.png" />
     <None Remove="Resources\PixelSigils\pinnaclestrike_pixel.png" />
     <None Remove="Resources\PixelSigils\pointnemo_pixel.png" />
+    <None Remove="Resources\PixelSigils\poised_pixel.png" />
     <None Remove="Resources\PixelSigils\potent_pixel.png" />
     <None Remove="Resources\PixelSigils\preemptivestrike_pixel.png" />
     <None Remove="Resources\PixelSigils\propagation_pixel.png" />
@@ -888,6 +912,7 @@
     <None Remove="Resources\PixelSigils\regenerator_pixel.png" />
     <None Remove="Resources\PixelSigils\rememberance_pixel.png" />
     <None Remove="Resources\PixelSigils\remotecontrolled_pixel.png" />
+    <None Remove="Resources\PixelSigils\repugnant_pixel.png" />
     <None Remove="Resources\PixelSigils\reroute_pixel.png" />
     <None Remove="Resources\PixelSigils\resilient_pixel.png" />
     <None Remove="Resources\PixelSigils\resistance_pixel.png" />
@@ -922,6 +947,7 @@
     <None Remove="Resources\PixelSigils\snapshot_pixel.png" />
     <None Remove="Resources\PixelSigils\snareclosed_pixel.png" />
     <None Remove="Resources\PixelSigils\snare_pixel.png" />
+    <None Remove="Resources\PixelSigils\sneaky_pixel.png" />
     <None Remove="Resources\PixelSigils\snip_pixel.png" />
     <None Remove="Resources\PixelSigils\soak1_pixel.png" />
     <None Remove="Resources\PixelSigils\soak2_pixel.png" />
@@ -963,6 +989,7 @@
     <None Remove="Resources\PixelSigils\sweepingstrikeleft_pixel.png" />
     <None Remove="Resources\PixelSigils\sweepingstrikeright_pixel.png" />
     <None Remove="Resources\PixelSigils\switchstrike_pixel.png" />
+    <None Remove="Resources\PixelSigils\switchup_pixel.png" />
     <None Remove="Resources\PixelSigils\swoopingstrike_pixel.png" />
     <None Remove="Resources\PixelSigils\talons_pixel.png" />
     <None Remove="Resources\PixelSigils\telepathic_pixel.png" />
@@ -973,6 +1000,7 @@
     <None Remove="Resources\PixelSigils\thief_pixel.png" />
     <None Remove="Resources\PixelSigils\timetravel_pixel.png" />
     <None Remove="Resources\PixelSigils\toothpuller_pixel.png" />
+    <None Remove="Resources\PixelSigils\totemic_pixel.png" />
     <None Remove="Resources\PixelSigils\toxic_pixel.png" />
     <None Remove="Resources\PixelSigils\traitor_pixel.png" />
     <None Remove="Resources\PixelSigils\trajectilequills_pixel.png" />
@@ -999,10 +1027,13 @@
     <None Remove="Resources\PixelSigils\valuable_pixel.png" />
     <None Remove="Resources\PixelSigils\vampiric_pixel.png" />
     <None Remove="Resources\PixelSigils\venator_pixel.png" />
+    <None Remove="Resources\PixelSigils\verdant_pixel.png" />
+    <None Remove="Resources\PixelSigils\verystinky_pixel.png" />
     <None Remove="Resources\PixelSigils\vesselprinter_pixel.png" />
     <None Remove="Resources\PixelSigils\vesselshedder_pixel.png" />
     <None Remove="Resources\PixelSigils\visceral_pixel.png" />
     <None Remove="Resources\PixelSigils\vivalarevolution_pixel.png" />
+    <None Remove="Resources\PixelSigils\warded_pixel.png" />
     <None Remove="Resources\PixelSigils\waterbird_pixel.png" />
     <None Remove="Resources\PixelSigils\waveringstrike_pixel.png" />
     <None Remove="Resources\PixelSigils\weaver_pixel.png" />
@@ -1160,15 +1191,18 @@
     <None Remove="Resources\Sigils\Activated\UpgradeSubroutine\mutate_rulebook.png" />
     <None Remove="Resources\Sigils\aculeategrip.png" />
     <None Remove="Resources\Sigils\afterlife.png" />
+    <None Remove="Resources\Sigils\allseeing.png" />
     <None Remove="Resources\Sigils\allure.png" />
     <None Remove="Resources\Sigils\ambidextrous.png" />
     <None Remove="Resources\Sigils\annihilation.png" />
     <None Remove="Resources\Sigils\antguardian.png" />
     <None Remove="Resources\Sigils\antimagic.png" />
+    <None Remove="Resources\Sigils\arachnoidbrood.png" />
     <None Remove="Resources\Sigils\armortify.png" />
     <None Remove="Resources\Sigils\artisticlicense.png" />
     <None Remove="Resources\Sigils\backup.png" />
     <None Remove="Resources\Sigils\bandageweaver.png" />
+    <None Remove="Resources\Sigils\bandageweaver2.png" />
     <None Remove="Resources\Sigils\bastion.png" />
     <None Remove="Resources\Sigils\batchdelete.png" />
     <None Remove="Resources\Sigils\bejeweled.png" />
@@ -1190,6 +1224,7 @@
     <None Remove="Resources\Sigils\bloodmagic.png" />
     <None Remove="Resources\Sigils\bloodrunner.png" />
     <None Remove="Resources\Sigils\blueinspiration.png" />
+    <None Remove="Resources\Sigils\bolstering.png" />
     <None Remove="Resources\Sigils\bombjuration.png" />
     <None Remove="Resources\Sigils\bombsaway.png" />
     <None Remove="Resources\Sigils\bonedependent.png" />
@@ -1340,6 +1375,8 @@
     <None Remove="Resources\Sigils\flighty.png" />
     <None Remove="Resources\Sigils\fossilrecord.png" />
     <None Remove="Resources\Sigils\fowlplay.png" />
+    <None Remove="Resources\Sigils\foxhole.png" />
+    <None Remove="Resources\Sigils\foxhole_pixel.png" />
     <None Remove="Resources\Sigils\frail.png" />
     <None Remove="Resources\Sigils\frailsacrifice.png" />
     <None Remove="Resources\Sigils\freefall.png" />
@@ -1348,6 +1385,7 @@
     <None Remove="Resources\Sigils\frogfriend.png" />
     <None Remove="Resources\Sigils\gemshedder.png" />
     <None Remove="Resources\Sigils\gemskeptic.png" />
+    <None Remove="Resources\Sigils\generosity.png" />
     <None Remove="Resources\Sigils\giant.png" />
     <None Remove="Resources\Sigils\giftbearer.png" />
     <None Remove="Resources\Sigils\glitterheart.png" />
@@ -1367,6 +1405,7 @@
     <None Remove="Resources\Sigils\healer.png" />
     <None Remove="Resources\Sigils\healshield.png" />
     <None Remove="Resources\Sigils\herald.png" />
+    <None Remove="Resources\Sigils\hidden.png" />
     <None Remove="Resources\Sigils\highpowered.png" />
     <None Remove="Resources\Sigils\homerun.png" />
     <None Remove="Resources\Sigils\hooklineandsinker.png" />
@@ -1377,6 +1416,7 @@
     <None Remove="Resources\Sigils\immaterial.png" />
     <None Remove="Resources\Sigils\immortalcoil.png" />
     <None Remove="Resources\Sigils\incontinent.png" />
+    <None Remove="Resources\Sigils\infuriating.png" />
     <None Remove="Resources\Sigils\insectivore.png" />
     <None Remove="Resources\Sigils\inspiringsacrifice.png" />
     <None Remove="Resources\Sigils\instanteffect.png" />
@@ -1410,6 +1450,7 @@
     <None Remove="Resources\Sigils\malware.png" />
     <None Remove="Resources\Sigils\marcescent.png" />
     <None Remove="Resources\Sigils\mason.png" />
+    <None Remove="Resources\Sigils\masterofbone.png" />
     <None Remove="Resources\Sigils\mauler.png" />
     <None Remove="Resources\Sigils\medicinal.png" />
     <None Remove="Resources\Sigils\mirrific.png" />
@@ -1439,6 +1480,7 @@
     <None Remove="Resources\Sigils\pinnaclestrike.png" />
     <None Remove="Resources\Sigils\placeholdersigil.png" />
     <None Remove="Resources\Sigils\pointnemo.png" />
+    <None Remove="Resources\Sigils\poised.png" />
     <None Remove="Resources\Sigils\potent.png" />
     <None Remove="Resources\Sigils\preemptivestrike.png" />
     <None Remove="Resources\Sigils\propagation.png" />
@@ -1459,6 +1501,7 @@
     <None Remove="Resources\Sigils\regenerator.png" />
     <None Remove="Resources\Sigils\rememberance.png" />
     <None Remove="Resources\Sigils\remotecontrolled.png" />
+    <None Remove="Resources\Sigils\repugnant.png" />
     <None Remove="Resources\Sigils\reroute.png" />
     <None Remove="Resources\Sigils\resilient.png" />
     <None Remove="Resources\Sigils\resistance.png" />
@@ -1493,6 +1536,7 @@
     <None Remove="Resources\Sigils\snapshot.png" />
     <None Remove="Resources\Sigils\snare.png" />
     <None Remove="Resources\Sigils\snare_closed.png" />
+    <None Remove="Resources\Sigils\sneaky.png" />
     <None Remove="Resources\Sigils\snip.png" />
     <None Remove="Resources\Sigils\soak.png" />
     <None Remove="Resources\Sigils\soak1.png" />
@@ -1534,6 +1578,7 @@
     <None Remove="Resources\Sigils\sweepingstrikeleft.png" />
     <None Remove="Resources\Sigils\sweepingstrikeright.png" />
     <None Remove="Resources\Sigils\switchstrike.png" />
+    <None Remove="Resources\Sigils\switchup.png" />
     <None Remove="Resources\Sigils\swoopingstrike.png" />
     <None Remove="Resources\Sigils\talons.png" />
     <None Remove="Resources\Sigils\telepathic.png" />
@@ -1544,6 +1589,7 @@
     <None Remove="Resources\Sigils\thief.png" />
     <None Remove="Resources\Sigils\timetravel.png" />
     <None Remove="Resources\Sigils\toothpuller.png" />
+    <None Remove="Resources\Sigils\totemic.png" />
     <None Remove="Resources\Sigils\toxic.png" />
     <None Remove="Resources\Sigils\traitor.png" />
     <None Remove="Resources\Sigils\trajectilequills.png" />
@@ -1570,9 +1616,12 @@
     <None Remove="Resources\Sigils\valuable.png" />
     <None Remove="Resources\Sigils\vampiric.png" />
     <None Remove="Resources\Sigils\venator.png" />
+    <None Remove="Resources\Sigils\verdant.png" />
+    <None Remove="Resources\Sigils\verystinky.png" />
     <None Remove="Resources\Sigils\vesselshedder.png" />
     <None Remove="Resources\Sigils\visceral.png" />
     <None Remove="Resources\Sigils\vivalarevolution.png" />
+    <None Remove="Resources\Sigils\warded.png" />
     <None Remove="Resources\Sigils\waterbird.png" />
     <None Remove="Resources\Sigils\waveringstrike.png" />
     <None Remove="Resources\Sigils\weaver.png" />
@@ -1747,6 +1796,7 @@
     <EmbeddedResource Include="Resources\Appearances\pixelrepulsivedecal.png" />
     <EmbeddedResource Include="Resources\Appearances\pixelsmokedecal.png" />
     <EmbeddedResource Include="Resources\Appearances\pixelstaticcardappearance.png" />
+    <EmbeddedResource Include="Resources\Appearances\pixelterrainback.png" />
     <EmbeddedResource Include="Resources\Appearances\pixel_card_empty_deathcard.png" />
     <EmbeddedResource Include="Resources\Appearances\pixel_card_empty_rare.png" />
     <EmbeddedResource Include="Resources\Appearances\scrapedheader_pixel.png" />
@@ -1758,6 +1808,12 @@
     <EmbeddedResource Include="Resources\Appearances\techheader_pixel.png" />
     <EmbeddedResource Include="Resources\Appearances\waterdamagedecal_pixel.png" />
     <EmbeddedResource Include="Resources\Cards\annoyingdog.png" />
+    <EmbeddedResource Include="Resources\Cards\babyspider.png" />
+    <EmbeddedResource Include="Resources\Cards\babyspiderphobia.png" />
+    <EmbeddedResource Include="Resources\Cards\babyspiderphobia_emission.png" />
+    <EmbeddedResource Include="Resources\Cards\babyspiderphobia_pixel.png" />
+    <EmbeddedResource Include="Resources\Cards\babyspider_emission.png" />
+    <EmbeddedResource Include="Resources\Cards\babyspider_pixel.png" />
     <EmbeddedResource Include="Resources\Cards\badfish.png" />
     <EmbeddedResource Include="Resources\Cards\badfish_emission.png" />
     <EmbeddedResource Include="Resources\Cards\buttress.png" />
@@ -1795,6 +1851,10 @@
     <EmbeddedResource Include="Resources\Cards\FaceToFace\trapper_pixel.png" />
     <EmbeddedResource Include="Resources\Cards\flea.png" />
     <EmbeddedResource Include="Resources\Cards\flea_emission.png" />
+    <EmbeddedResource Include="Resources\Cards\fox.png" />
+    <EmbeddedResource Include="Resources\Cards\foxkit.png" />
+    <EmbeddedResource Include="Resources\Cards\foxkit_emission.png" />
+    <EmbeddedResource Include="Resources\Cards\fox_emission.png" />
     <EmbeddedResource Include="Resources\Cards\grimorabud.png" />
     <EmbeddedResource Include="Resources\Cards\grimorabud_emission.png" />
     <EmbeddedResource Include="Resources\Cards\loosefleshgrimora.png" />
@@ -1817,6 +1877,7 @@
     <EmbeddedResource Include="Resources\Cards\unnaturalcontraption.png" />
     <EmbeddedResource Include="Resources\Cards\vagrantspirit.png" />
     <EmbeddedResource Include="Resources\Cards\vagrantspirit_emission.png" />
+    <EmbeddedResource Include="Resources\Other\boundlessslaughter.png" />
     <EmbeddedResource Include="Resources\Other\damagescaling.png" />
     <EmbeddedResource Include="Resources\Other\slimyslot_indicator_pixel.png" />
     <EmbeddedResource Include="Resources\PixelCards\bud_pixel.png" />
@@ -2021,6 +2082,7 @@
     <EmbeddedResource Include="Resources\PixelOther\antplustwo_pixel.png" />
     <EmbeddedResource Include="Resources\PixelOther\birdsofafeather_pixel.png" />
     <EmbeddedResource Include="Resources\PixelOther\bluegems_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelOther\boundlessslaughter_pixel.png" />
     <EmbeddedResource Include="Resources\PixelOther\crabdance_pixel.png" />
     <EmbeddedResource Include="Resources\PixelOther\damagescaling_pixel.png" />
     <EmbeddedResource Include="Resources\PixelOther\drawnout_pixel.png" />
@@ -2051,6 +2113,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\Activated\fairtrade_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Activated\fetch_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Activated\healthy_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\Activated\mutate_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Activated\pickyeater_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Activated\punchingbag_pixel.png" />
   </ItemGroup>
@@ -2072,12 +2135,16 @@
     <EmbeddedResource Include="Resources\PixelSigils\Activated\remove_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Activated\sharpen_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Activated\spellsword_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\Activated\upgradesubroutine_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\afterlife_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\allseeing_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\ambidextrous_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\annihilation_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\antimagic_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\arachnoidbrood_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\artisticlicense_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\backup_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\bandageweaver2_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\bastion_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\batchdelete_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\bejeweled_pixel.png" />
@@ -2091,6 +2158,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\bloodguzzler_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\bloodmagic_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\blueinspiration_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\bolstering_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\bombjuration_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\bombsaway_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\Bonds\billowingbond_pixel.png" />
@@ -2186,6 +2254,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\frogfriend_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\gemshedder_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\gemskeptic_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\generosity_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\giant_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\glitterheart_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\globetrotter_pixel.png" />
@@ -2197,9 +2266,11 @@
     <EmbeddedResource Include="Resources\PixelSigils\greeninspiration_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\growthfactor_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\healer_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\hidden_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\highpowered_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\hydrastrike_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\immaculateform_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\infuriating_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\instanteffect_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\killingjoke_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\kindred_pixel.png" />
@@ -2216,6 +2287,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\magitech_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\malware_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\marcescent_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\masterofbone_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\mirrific_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\morphmover_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\motivator_pixel.png" />
@@ -2232,6 +2304,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\perfectform_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\piercing_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\pointnemo_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\poised_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\potent_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\preemptivestrike_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\prophecy_pixel.png" />
@@ -2247,6 +2320,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\reflexive_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\regenerator_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\rememberance_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\repugnant_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\reroute_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\resistance_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\retreat_pixel.png" />
@@ -2263,6 +2337,7 @@
     <EmbeddedResource Include="Resources\PixelSigils\slimeball_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\slimy_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\snareclosed_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\sneaky_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\snip_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\soak1_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\soak2_pixel.png" />
@@ -2294,9 +2369,11 @@
     <EmbeddedResource Include="Resources\PixelSigils\sweepingstrikeleft_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\sweepingstrikeright_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\switchstrike_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\switchup_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\talons_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\telepathic_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\timetravel_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\totemic_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\toxic_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\transmogrification_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\trinketcarder_pixel.png" />
@@ -2304,7 +2381,10 @@
     <EmbeddedResource Include="Resources\PixelSigils\unhammerable_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\unspeakable_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\unstablegems_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\verdant_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\verystinky_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\vivalarevolution_pixel.png" />
+    <EmbeddedResource Include="Resources\PixelSigils\warded_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\waterbird_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\wildshape_pixel.png" />
     <EmbeddedResource Include="Resources\PixelSigils\wimpy_pixel.png" />
@@ -2440,10 +2520,13 @@
     <EmbeddedResource Include="Resources\Sigils\Activated\UpgradeSubroutine\mutate_5.png" />
     <EmbeddedResource Include="Resources\Sigils\Activated\UpgradeSubroutine\mutate_rulebook.png" />
     <EmbeddedResource Include="Resources\Sigils\afterlife.png" />
+    <EmbeddedResource Include="Resources\Sigils\allseeing.png" />
     <EmbeddedResource Include="Resources\Sigils\ambidextrous.png" />
     <EmbeddedResource Include="Resources\Sigils\annihilation.png" />
     <EmbeddedResource Include="Resources\Sigils\antimagic.png" />
+    <EmbeddedResource Include="Resources\Sigils\arachnoidbrood.png" />
     <EmbeddedResource Include="Resources\Sigils\backup.png" />
+    <EmbeddedResource Include="Resources\Sigils\bandageweaver2.png" />
     <EmbeddedResource Include="Resources\Sigils\bastion.png" />
     <EmbeddedResource Include="Resources\Sigils\batchdelete.png" />
     <EmbeddedResource Include="Resources\Sigils\bejeweled.png" />
@@ -2460,6 +2543,7 @@
     <EmbeddedResource Include="Resources\Sigils\bloodguzzler.png" />
     <EmbeddedResource Include="Resources\Sigils\bloodmagic.png" />
     <EmbeddedResource Include="Resources\Sigils\blueinspiration.png" />
+    <EmbeddedResource Include="Resources\Sigils\bolstering.png" />
     <EmbeddedResource Include="Resources\Sigils\bombjuration.png" />
     <EmbeddedResource Include="Resources\Sigils\bombsaway.png" />
     <EmbeddedResource Include="Resources\Sigils\circuitmaker.png" />
@@ -2532,11 +2616,14 @@
     <EmbeddedResource Include="Resources\Sigils\fileexplorer.png" />
     <EmbeddedResource Include="Resources\Sigils\firebomb.png" />
     <EmbeddedResource Include="Resources\Sigils\flearidden.png" />
+    <EmbeddedResource Include="Resources\Sigils\foxhole.png" />
+    <EmbeddedResource Include="Resources\Sigils\foxhole_pixel.png" />
     <EmbeddedResource Include="Resources\Sigils\freefall.png" />
     <EmbeddedResource Include="Resources\Sigils\friendfinder.png" />
     <EmbeddedResource Include="Resources\Sigils\frogfriend.png" />
     <EmbeddedResource Include="Resources\Sigils\gemshedder.png" />
     <EmbeddedResource Include="Resources\Sigils\gemskeptic.png" />
+    <EmbeddedResource Include="Resources\Sigils\generosity.png" />
     <EmbeddedResource Include="Resources\Sigils\giant.png" />
     <EmbeddedResource Include="Resources\Sigils\glitterheart.png" />
     <EmbeddedResource Include="Resources\Sigils\globetrotter.png" />
@@ -2546,9 +2633,11 @@
     <EmbeddedResource Include="Resources\Sigils\greeninspiration.png" />
     <EmbeddedResource Include="Resources\Sigils\growthfactor.png" />
     <EmbeddedResource Include="Resources\Sigils\healer.png" />
+    <EmbeddedResource Include="Resources\Sigils\hidden.png" />
     <EmbeddedResource Include="Resources\Sigils\highpowered.png" />
     <EmbeddedResource Include="Resources\Sigils\hydrastrike.png" />
     <EmbeddedResource Include="Resources\Sigils\immaculateform.png" />
+    <EmbeddedResource Include="Resources\Sigils\infuriating.png" />
     <EmbeddedResource Include="Resources\Sigils\instanteffect.png" />
     <EmbeddedResource Include="Resources\Sigils\killingjoke.png" />
     <EmbeddedResource Include="Resources\Sigils\kindred.png" />
@@ -2564,6 +2653,7 @@
     <EmbeddedResource Include="Resources\Sigils\magitech.png" />
     <EmbeddedResource Include="Resources\Sigils\malware.png" />
     <EmbeddedResource Include="Resources\Sigils\marcescent.png" />
+    <EmbeddedResource Include="Resources\Sigils\masterofbone.png" />
     <EmbeddedResource Include="Resources\Sigils\mirrific.png" />
     <EmbeddedResource Include="Resources\Sigils\morphmover.png" />
     <EmbeddedResource Include="Resources\Sigils\moxcraft.png" />
@@ -2579,6 +2669,7 @@
     <EmbeddedResource Include="Resources\Sigils\peerpressure.png" />
     <EmbeddedResource Include="Resources\Sigils\perfectform.png" />
     <EmbeddedResource Include="Resources\Sigils\piercing.png" />
+    <EmbeddedResource Include="Resources\Sigils\poised.png" />
     <EmbeddedResource Include="Resources\Sigils\potent.png" />
     <EmbeddedResource Include="Resources\Sigils\preemptivestrike.png" />
     <EmbeddedResource Include="Resources\Sigils\prophecy.png" />
@@ -2594,6 +2685,7 @@
     <EmbeddedResource Include="Resources\Sigils\reflexive.png" />
     <EmbeddedResource Include="Resources\Sigils\regenerator.png" />
     <EmbeddedResource Include="Resources\Sigils\rememberance.png" />
+    <EmbeddedResource Include="Resources\Sigils\repugnant.png" />
     <EmbeddedResource Include="Resources\Sigils\reroute.png" />
     <EmbeddedResource Include="Resources\Sigils\resistance.png" />
     <EmbeddedResource Include="Resources\Sigils\retreat.png" />
@@ -3083,6 +3175,7 @@
     <EmbeddedResource Include="Resources\Sigils\snapshot.png" />
     <EmbeddedResource Include="Resources\Sigils\snare.png" />
     <EmbeddedResource Include="Resources\Sigils\snare_closed.png" />
+    <EmbeddedResource Include="Resources\Sigils\sneaky.png" />
     <EmbeddedResource Include="Resources\Sigils\snip.png" />
     <EmbeddedResource Include="Resources\Sigils\soak.png" />
     <EmbeddedResource Include="Resources\Sigils\soak1.png" />
@@ -3124,6 +3217,7 @@
     <EmbeddedResource Include="Resources\Sigils\sweepingstrikeleft.png" />
     <EmbeddedResource Include="Resources\Sigils\sweepingstrikeright.png" />
     <EmbeddedResource Include="Resources\Sigils\switchstrike.png" />
+    <EmbeddedResource Include="Resources\Sigils\switchup.png" />
     <EmbeddedResource Include="Resources\Sigils\swoopingstrike.png" />
     <EmbeddedResource Include="Resources\Sigils\talons.png" />
     <EmbeddedResource Include="Resources\Sigils\telepathic.png" />
@@ -3134,6 +3228,7 @@
     <EmbeddedResource Include="Resources\Sigils\thief.png" />
     <EmbeddedResource Include="Resources\Sigils\timetravel.png" />
     <EmbeddedResource Include="Resources\Sigils\toothpuller.png" />
+    <EmbeddedResource Include="Resources\Sigils\totemic.png" />
     <EmbeddedResource Include="Resources\Sigils\toxic.png" />
     <EmbeddedResource Include="Resources\Sigils\traitor.png" />
     <EmbeddedResource Include="Resources\Sigils\trajectilequills.png" />
@@ -3160,9 +3255,12 @@
     <EmbeddedResource Include="Resources\Sigils\valuable.png" />
     <EmbeddedResource Include="Resources\Sigils\vampiric.png" />
     <EmbeddedResource Include="Resources\Sigils\venator.png" />
+    <EmbeddedResource Include="Resources\Sigils\verdant.png" />
+    <EmbeddedResource Include="Resources\Sigils\verystinky.png" />
     <EmbeddedResource Include="Resources\Sigils\vesselshedder.png" />
     <EmbeddedResource Include="Resources\Sigils\visceral.png" />
     <EmbeddedResource Include="Resources\Sigils\vivalarevolution.png" />
+    <EmbeddedResource Include="Resources\Sigils\warded.png" />
     <EmbeddedResource Include="Resources\Sigils\waterbird.png" />
     <EmbeddedResource Include="Resources\Sigils\waveringstrike.png" />
     <EmbeddedResource Include="Resources\Sigils\weaver.png" />

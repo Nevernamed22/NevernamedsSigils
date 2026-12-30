@@ -56,7 +56,7 @@ namespace NevernamedsSigils
         }
         public override bool RespondsToSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)
         {
-            if ((slot == base.Card.slot) && !base.Card.HasAbility(Ability.WhackAMole) && !base.Card.HasAbility(Stalwart.ability) && base.Card.OnBoard && base.Card.slot != null) return true;
+            if ((slot == base.Card.slot) && !base.Card.HasAbility(Ability.WhackAMole) && !base.Card.HasAbility(Stalwart.ability) && base.Card.OnBoard && base.Card.slot != null && !(attacker && attacker.HasTrait(Trait.Giant) && attacker.HasAbility(Ability.AllStrike))) return true;
             return false;
         }
         public override IEnumerator OnSlotTargetedForAttack(CardSlot slot, PlayableCard attacker)

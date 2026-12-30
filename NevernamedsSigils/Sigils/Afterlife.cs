@@ -21,7 +21,7 @@ namespace NevernamedsSigils
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.GrimoraRulebook, Plugin.GrimoraModChair1 },
                       powerLevel: 1,
                       stackable: false,
-                      opponentUsable: true,
+                      opponentUsable: false,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/afterlife.png"),
                       pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/afterlife_pixel.png"));
 

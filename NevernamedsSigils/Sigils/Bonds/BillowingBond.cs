@@ -20,7 +20,7 @@ namespace NevernamedsSigils
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: false,
-                      tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Conduits/billowingbond.png"),
+                      tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Bonds/billowingbond.png"),
                       pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/Bonds/billowingbond_pixel.png")
                       )
                 .SetExtendedProperty("BondSigilPower", "1");

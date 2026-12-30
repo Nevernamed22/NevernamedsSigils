@@ -13,14 +13,14 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Mutate", "When [creature] destroys another creatre, this gains 1 point. When activated, the owner is presented with a choice of three sigils to augment the card til the end of battle. Selecting a sigil spends points, and the more points accumulated when the sigil is activated, the higher quality the presented sigils will be.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Mutate", "When [creature] destroys another creature, this gains 1 point. When activated, the owner is presented with a choice of three sigils to augment the card til the end of battle. Selecting a sigil spends points, and the more points accumulated when the sigil is activated, the higher quality the presented sigils will be.",
                       typeof(Mutate),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook },
                       powerLevel: 2,
                       stackable: false,
                       opponentUsable: false,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/Activated/UpgradeSubroutine/mutate_rulebook.png"),
-                      pixelTex: null,
+                      pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelSigils/Activated/mutate_pixel.png"),
                       isActivated: true);
 
             ability = newSigil.ability;
@@ -43,7 +43,7 @@ namespace NevernamedsSigils
         {
             if (CurrentPower > 5) CurrentPower = 5;
             if (CurrentPower < 0) CurrentPower = 0;
-            if (LastSetPower != CurrentPower)
+            if (LastSetPower != CurrentPower && Tools.GetActAsInt() != 2)
             {
                 base.Card.RenderInfo.OverrideAbilityIcon(ability, icons[CurrentPower]);
                 base.Card.RenderCard();

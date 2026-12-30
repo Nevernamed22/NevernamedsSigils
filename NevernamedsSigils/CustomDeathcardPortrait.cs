@@ -1,4 +1,5 @@
 ﻿using DiskCardGame;
+using InscryptionAPI.Card;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -321,7 +322,8 @@ namespace NevernamedsSigils
                traits: new List<Trait>() { },
                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/customdeathcarddummy.png"),
                animatedPortrait: friendlyFace,
-               appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.DynamicPortrait });
+               appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.DynamicPortrait })
+                .SetExtendedProperty("MycologistDuplicateCardOverride", "!RANDOMANIMALDEATHCARD");
 
             //Key
             // 10 - Canine

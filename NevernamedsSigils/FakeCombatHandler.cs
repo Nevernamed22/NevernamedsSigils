@@ -194,20 +194,7 @@ namespace NevernamedsSigils
                     }
                     yield return new WaitForSeconds(waitAfter);
 
-                    //Recreated Patches
-                    if (attackingSlot.Card != null &&  attackingSlot.Card.HasAbility(SplashDamage.ability))
-                    {
-                        CardSlot toLeft = Singleton<BoardManager>.Instance.GetAdjacent(opposingSlot, true);
-                        CardSlot toRight = Singleton<BoardManager>.Instance.GetAdjacent(opposingSlot, false);
-
-                        if (toLeft && toLeft.Card != null) { yield return toLeft.Card.TakeDamage(1, attackingSlot.Card); }
-                        if (toRight && toRight.Card != null) { yield return toRight.Card.TakeDamage(1, attackingSlot.Card); }
-                    }
-                    if (opposingSlot.Card != null && opposingSlot.Card.FaceDown && opposingSlot.Card.HasAbility(SubaquaticSpines.ability) && attackingSlot.Card != null &&  !attackingSlot.Card.AttackIsBlocked(opposingSlot) && (!attackingSlot.Card.HasAbility(Ability.Flying) || opposingSlot.Card.HasAbility(Ability.Reach)))
-                    {
-                        yield return new WaitForSeconds(0.55f);
-                        yield return attackingSlot.Card.TakeDamage(1, opposingSlot.Card);
-                    }
+                    yield return SlotAttackSlotPatches.SlotAttackPostTriggerSequence(attackingSlot, opposingSlot, waitAfter);
                 }
                 yield break;
             }

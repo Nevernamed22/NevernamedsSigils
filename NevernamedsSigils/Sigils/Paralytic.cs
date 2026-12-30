@@ -32,19 +32,15 @@ namespace NevernamedsSigils
                 return ability;
             }
         }
-        public override bool RespondsToOtherCardDealtDamage(PlayableCard attacker, int amount, PlayableCard target)
+        public override bool RespondsToDealDamage(int amount, PlayableCard target)
         {
-            return attacker == base.Card;
+            return target != null && !target.Dead && !target.HasAbility(Ability.MadeOfStone) && target.Info.Attack > 0;
         }
-        public override IEnumerator OnOtherCardDealtDamage(PlayableCard attacker, int amount, PlayableCard target)
+        public override IEnumerator OnDealDamage(int amount, PlayableCard target)
         {
-            if (!target.HasTrait(Trait.Giant) && target.Info.Attack > 0)
-            {
-                yield return base.PreSuccessfulTriggerSequence();
-                target.AddTemporaryMod(new CardModificationInfo(-1, 0));
-                yield return base.LearnAbility(0.1f);
-            }
-            yield break;
+            yield return base.PreSuccessfulTriggerSequence();
+            target.AddTemporaryMod(new CardModificationInfo(-1, 0));
+            yield return base.LearnAbility(0.1f);
         }
     }
 }

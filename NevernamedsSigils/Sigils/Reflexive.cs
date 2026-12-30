@@ -52,9 +52,9 @@ namespace NevernamedsSigils
                 foreach (CardModificationInfo mod in base.Card.Info.Mods.FindAll((CardModificationInfo x) => !x.nonCopyable))
                 {
                     CardModificationInfo clone = (CardModificationInfo)mod.Clone();
-                    if (target.HasAbility(Twister.ability) && clone.HasAbility(Twister.ability))
+                    if (target.HasAbility(Reflexive.ability) && clone.HasAbility(Reflexive.ability))
                     {
-                        clone.abilities.Remove(Twister.ability);
+                        clone.abilities.Remove(Reflexive.ability);
                     }
                     target.Mods.Add(clone);
                 }

@@ -7,6 +7,7 @@ using System.Text;
 using UnityEngine;
 using GBC;
 using InscryptionAPI.Card;
+using JetBrains.Annotations;
 
 namespace NevernamedsSigils
 {
@@ -20,6 +21,9 @@ namespace NevernamedsSigils
             {
                 if ((Singleton<PlayerHand>.Instance != null && Singleton<PlayerHand>.Instance.CardsInHand.Exists((PlayableCard x) => x.HasAbility(Unspeakable.ability)) || (Singleton<CardDrawPiles>.Instance && Singleton<CardDrawPiles>.Instance.Deck.Cards.Exists((CardInfo x) => x.HasAbility(Unspeakable.ability)))))
                 {
+                    Vector3 cardOrigPosition = card.transform.position;
+                    card.transform.position = new Vector3(0, 0, 0);
+
                     List<CardInfo> Options = new List<CardInfo>() { card.Info };
 
                     List<PlayableCard> handOptions = Singleton<PlayerHand>.Instance.CardsInHand.FindAll((PlayableCard x) => x.HasAbility(Unspeakable.ability));
@@ -29,6 +33,10 @@ namespace NevernamedsSigils
 
                     if (Options.Count > 1)
                     {
+                        if (Tools.GetActAsInt() != 2)
+                        {
+                            yield return new WaitUntil(() => !CardDrawPiles3D.Instance.pile.DoingCardOperation);
+                        }
                         CardInfo selectedCard = null;
                         if (Tools.GetActAsInt() == 2)
                         {
@@ -44,15 +52,16 @@ namespace NevernamedsSigils
                                 selectedCard = c;
                             }, Options);
                         }
-
+                        if (Tools.GetActAsInt() != 2)
+                        {
+                            yield return new WaitUntil(() => !CardDrawPiles3D.Instance.pile.DoingCardOperation);
+                        }
+                        card.transform.position = cardOrigPosition;
                         if (selectedCard != card.Info)
                         {
-                            for (int i = card.temporaryMods.Count - 1; i >= 0; i--)
-                            {
-                                card.RemoveTemporaryMod(card.temporaryMods[i]);
-                            }
-                            card.SetInfo(selectedCard);
-                            bool deletedYet = true;
+                            //Remove selected Unspeakable Card from Hand or Deck
+                            bool deletedYet = false;
+                            //Remove from Hand
                             for (int i = Singleton<PlayerHand>.Instance.CardsInHand.Count - 1; i >= 0; i--)
                             {
                                 PlayableCard handCard = Singleton<PlayerHand>.Instance.CardsInHand[i];
@@ -70,13 +79,33 @@ namespace NevernamedsSigils
                                     deletedYet = true;
                                 }
                             }
+                            Debug.Log("Unspeakable Deck Precheck");
+                            //Remove from Deck
                             if (!deletedYet && Singleton<CardDrawPiles>.Instance.Deck.Cards.Exists((CardInfo x) => x == selectedCard))
                             {
+                                Debug.Log("Found Unspeakable Card In Deck");
                                 Singleton<CardDrawPiles>.Instance.Deck.Draw(selectedCard);
-                                (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile.Draw();
+                                if (Tools.GetActAsInt() != 2)
+                                {
+                                    (Singleton<CardDrawPiles>.Instance as CardDrawPiles3D).Pile.Draw();
+                                }
                                 deletedYet = true;
                             }
+
+                            //Set resolving card to the Unspeakable Card
+                            for (int i = card.temporaryMods.Count - 1; i >= 0; i--)
+                            {
+                                card.RemoveTemporaryMod(card.temporaryMods[i]);
+                            }
+                            card.ClearAppearanceBehaviours();
+                            card.RenderInfo.healthTextOffset = Vector2.zero;
+                            card.RenderInfo.defaultAbilitiesOffset = Vector2.zero;
+                            card.AbilityIcons.OffsetDefaultIconsPosition(Vector2.zero);
+                            card.RenderInfo.hiddenAttack = false;
+                            card.SetInfo(selectedCard);
+
                         }
+
                         Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
                         ViewManager.Instance.Controller.LockState = ViewLockState.Unlocked;
                     }
@@ -125,7 +154,7 @@ namespace NevernamedsSigils
             {
                 if (opslot != null && opslot.Card != null && opslot.Card.GetComponent<Divination>() && !opslot.Card.GetComponent<Divination>().expended)
                 {
-                   yield return opslot.Card.GetComponent<Divination>().OnOpponentCardQueued(cardInfo, slot);
+                    yield return opslot.Card.GetComponent<Divination>().OnOpponentCardQueued(cardInfo, slot);
                 }
             }
             yield break;
@@ -166,4 +195,17 @@ namespace NevernamedsSigils
         }
     }
     public class PlayedFromHand : MonoBehaviour { }
+
+
+    [HarmonyPatch(typeof(Opponent))]
+    public class QueuedCardBlocked
+    {
+        [HarmonyPrefix, HarmonyPatch(nameof(Opponent.QueuedCardIsBlocked), MethodType.Normal)]
+        public static bool QueuedCardIsBlockedPatch(ref Opponent __instance, PlayableCard queuedCard, ref bool __result)
+        {
+            if (queuedCard == null) { __result = true; return false; }
+            if (queuedCard.QueuedSlot == null) { __result = true; return false; }
+            return true;
+        }
+    }
 }

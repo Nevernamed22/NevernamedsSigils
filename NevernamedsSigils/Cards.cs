@@ -482,8 +482,8 @@ namespace NevernamedsSigils
                CardTemple.Tech,
                description: "",
                energyCost: 2,
-                tribes: new List<Tribe>() {  },
-                abilities: new List<Ability>() {  },
+                tribes: new List<Tribe>() { },
+                abilities: new List<Ability>() { },
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/micromachine.png"),
                 pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/micromachine_pixel.png")
                );
@@ -538,7 +538,7 @@ namespace NevernamedsSigils
                CardTemple.Tech,
                description: "",
                 tribes: new List<Tribe>() { },
-                abilities: new List<Ability>() {  },
+                abilities: new List<Ability>() { },
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/buttress.png"),
                 pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelCards/buttress_pixel.png")
                );
@@ -579,7 +579,7 @@ namespace NevernamedsSigils
                description: "",
                bonesCost: 1,
                 tribes: new List<Tribe>() { },
-                abilities: new List<Ability>() {  },
+                abilities: new List<Ability>() { },
                 traits: new List<Trait>() { Trait.Terrain },
                 appearanceBehaviour: new List<CardAppearanceBehaviour.Appearance>() { CardAppearanceBehaviour.Appearance.TerrainLayout, CardAppearanceBehaviour.Appearance.TerrainBackground },
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/carrotonastick.png"),
@@ -651,7 +651,7 @@ namespace NevernamedsSigils
                 tribes: new List<Tribe>() { },
                 abilities: new List<Ability>() { Ability.Brittle, Ability.GainGemGreen },
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/emeraldendoskeleton.png"),
-                decals : new List<UnityEngine.Texture>() { blankDecal, blankDecal, Tools.LoadTex("NevernamedsSigils/Resources/Cards/emeraldendoskeleton_decal.png") }
+                decals: new List<UnityEngine.Texture>() { blankDecal, blankDecal, Tools.LoadTex("NevernamedsSigils/Resources/Cards/emeraldendoskeleton_decal.png") }
                );
 
             SigilSetupUtility.NewCard("SigilNevernamed RubyEndoskeleton",
@@ -678,6 +678,53 @@ namespace NevernamedsSigils
                 abilities: new List<Ability>() { Ability.Brittle, Ability.GainGemBlue },
                 defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/sapphireendoskeleton.png"),
                 decals: new List<UnityEngine.Texture>() { blankDecal, blankDecal, Tools.LoadTex("NevernamedsSigils/Resources/Cards/sapphireendoskeleton_decal.png") }
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed Fox",
+               "Fox",
+               2,
+               3,
+               new List<CardMetaCategory> { },
+               CardTemple.Nature,
+               bloodCost: 2,
+               description: "The conniving fox, it able to go nearly unnoticed- at least for a time.",
+                tribes: new List<Tribe>() { Tribe.Canine },
+                abilities: new List<Ability>() { Sneaky.ability },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/fox.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/fox_emission.png"),
+               defaultEvolutionName: "Fantastic Fox"
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed FoxKit",
+               "Fox Kit",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Nature,
+               bloodCost: 1,
+               description: "A young and inexperienced fox kit. It is clumsy, and helpless on the field. But soon...",
+                tribes: new List<Tribe>() { Tribe.Canine },
+                abilities: new List<Ability>() { Ability.Evolve },
+                defaultTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/foxkit.png"),
+               emissionTex: Tools.LoadTex("NevernamedsSigils/Resources/Cards/foxkit_emission.png"),
+               defaultEvolutionCard: "SigilNevernamed Fox"
+               );
+
+            SigilSetupUtility.NewCard("SigilNevernamed BabySpider",
+               "Baby Spider",
+               1,
+               1,
+               new List<CardMetaCategory> { },
+               CardTemple.Nature,
+               bloodCost: 0,
+               bonesCost: 2,
+               description: "",
+                tribes: new List<Tribe>() { NevernamedsTribes.Arachnid },
+                abilities: new List<Ability>() { },
+                defaultTex: Tools.LoadTex(Plugin.arachnophobiaMode.Value == true ? "NevernamedsSigils/Resources/Cards/babyspiderphobia.png" : "NevernamedsSigils/Resources/Cards/babyspider.png"),
+               emissionTex: Tools.LoadTex(Plugin.arachnophobiaMode.Value == true ? "NevernamedsSigils/Resources/Cards/babyspiderphobia_emission.png" : "NevernamedsSigils/Resources/Cards/babyspider_emission.png"),
+               pixelTex: Tools.LoadTex(Plugin.arachnophobiaMode.Value == true ? "NevernamedsSigils/Resources/Cards/babyspiderphobia_pixel.png" : "NevernamedsSigils/Resources/Cards/babyspider_pixel.png"),
+               defaultEvolutionName: "Adult Spider"
                );
         }
     }

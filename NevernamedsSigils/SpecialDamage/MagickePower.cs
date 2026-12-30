@@ -15,12 +15,12 @@ namespace NevernamedsSigils
 		public static SpecialTriggeredAbility ability;
 		public static void Init()
 		{
-			StatIconInfo icon = SigilSetupUtility.MakeNewStatIcon("Magicke Power", "The value represented with this sigil is equal to the number of sigils this card has removed with the Bleach Sigil or Artistic License Sigil.",
+			StatIconInfo icon = SigilSetupUtility.MakeNewStatIcon("Magicke Power", "The value represented with this sigil is equal to the number of sigils this card has removed from other creatures via other sigil effects.",
 			   typeof(MagickePower),
 			   categories: new List<AbilityMetaCategory>() {  AbilityMetaCategory.MagnificusRulebook },
 			   tex: Tools.LoadTex("NevernamedsSigils/Resources/Other/magickepower.png"),
 			   pixelTex: Tools.LoadTex("NevernamedsSigils/Resources/PixelOther/magickepower_pixel.png"),
-			   gbcDescription: "[creature]s power is equal to the number of sigils it has removed with the Bleach Sigil or Artistic License Sigil.");
+			   gbcDescription: "[creature]s power is equal to the number of sigils it has removed from other creatures via other sigil effects.");
 
 			ability = SpecialTriggeredAbilityManager.Add("nevernamed.inscryption.sigils", "MagickePower", typeof(MagickePower)).Id;
 			specialStatIcon = icon.iconType;

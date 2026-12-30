@@ -14,7 +14,7 @@ namespace NevernamedsSigils
     {
         public static void Init()
         {
-            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Filter Feeder", "When a creature perishes adjacent to [creature], the card will gain either 1 power or 1 health.",
+            AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Filter Feeder", "When a creature perishes adjacent to [creature], this card will gain either 1 power or 1 health.",
                       typeof(FilterFeeder),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular },
                       powerLevel: 4,

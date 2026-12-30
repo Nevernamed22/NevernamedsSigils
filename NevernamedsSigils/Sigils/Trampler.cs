@@ -35,7 +35,7 @@ namespace NevernamedsSigils
         }
         public override bool RespondsToTurnEnd(bool playerTurnEnd)
         {
-            return base.Card != null && base.Card.OpponentCard != playerTurnEnd && !base.Card.HasAbility(Stalwart.ability);
+            return base.Card != null && base.Card.OpponentCard != playerTurnEnd && !base.Card.HasAbility(Stalwart.ability) && base.Card.OnBoard && base.Card.NotDead();
         }
         public override IEnumerator OnTurnEnd(bool playerTurnEnd)
         {
@@ -43,7 +43,10 @@ namespace NevernamedsSigils
             CardSlot toRight = Singleton<BoardManager>.Instance.GetAdjacent(base.Card.Slot, false);
             Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, false);
             yield return new WaitForSeconds(0.25f);
+            if (base.Card.OnBoard && base.Card.NotDead())
+            {
             yield return this.DoStrafe(toLeft, toRight);
+            }
             yield break;
         }
         protected virtual IEnumerator DoStrafe(CardSlot toLeft, CardSlot toRight)
@@ -86,12 +89,14 @@ namespace NevernamedsSigils
                         if (destination.Card.FaceDown)
                         {
                             destination.Card.SetFaceDown(false, true);
+                            yield return new WaitForSeconds(0.2f);
                         }
                         yield return destination.Card.Die(false, base.Card, false);
                         base.Card.temporaryMods.Add(new CardModificationInfo(1, 0));
-                        yield return new WaitForSeconds(0.1f);
+                        yield return new WaitForSeconds(0.2f);
                     }
                 }
+                    yield return new WaitForSeconds(0.2f);
                 if (destination.Card == null && base.Card != null)
                 {
                     CardSlot oldSlot = base.Card.Slot;

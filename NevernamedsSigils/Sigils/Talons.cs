@@ -1,5 +1,7 @@
 ﻿using APIPlugin;
 using DiskCardGame;
+using InscryptionAPI.Card;
+using InscryptionAPI.Helpers.Extensions;
 using Pixelplacement;
 using System;
 using System.Collections;
@@ -44,7 +46,17 @@ namespace NevernamedsSigils
             if (target == null) { target = Tools.GetActAsInt() == 3 ? Tools.act3holotarget : Tools.act1holotarget; }
             if (base.Card.OpponentCard)
             {
+                Singleton<ViewManager>.Instance.SwitchToView(View.Board, false, true);
+                yield return new WaitForSeconds(0.05f);
+                base.Card.Anim.LightNegationEffect();
+                yield return new WaitForSeconds(0.20f);
 
+                List<CardSlot> validslots = Singleton<BoardManager>.Instance.AllSlotsCopy.FindAll(x => x.Card != null && !x.Card.HasAbility(Stalwart.ability) && !x.Card.HasTrait(Trait.Giant));
+                if (validslots.Count > 0)
+                {
+                    yield return OpponentMoveCards();
+                }
+                Singleton<ViewManager>.Instance.Controller.LockState = ViewLockState.Unlocked;
             }
             else
             {
@@ -146,6 +158,56 @@ namespace NevernamedsSigils
                     instanceTarget = gameObject;
                 }
             }
+        }
+
+        private IEnumerator OpponentMoveCards()
+        {
+            List<CardSlot> emptyPlayerSlots = Singleton<BoardManager>.Instance.playerSlots.FindAll((CardSlot x) => x.Card == null);
+            List<CardSlot> emptyOpponentSlots = Singleton<BoardManager>.Instance.opponentSlots.FindAll((CardSlot x) => x.Card == null);
+
+            //Move a player card in front of Leshy's strongest card
+
+            PlayableCard strongestUnopposedEnemyCard = null;
+            foreach (PlayableCard card in Singleton<BoardManager>.Instance.GetOpponentCards())
+            {
+                if (card.slot != null && card.slot.opposingSlot != null && card.slot.opposingSlot.Card == null)
+                {
+                    if (strongestUnopposedEnemyCard == null || (card.Attack > strongestUnopposedEnemyCard.Attack || card.HasAbility(Ability.Deathtouch))) strongestUnopposedEnemyCard = card;
+                }
+            }
+
+            PlayableCard strongestPlayerCard = null;
+            foreach (PlayableCard card in Singleton<BoardManager>.Instance.GetPlayerCards())
+            {
+                if (card.slot != null)
+                {
+                    if (strongestPlayerCard == null || (card.PowerLevel > strongestPlayerCard.PowerLevel)) strongestPlayerCard = card;
+                }
+            }
+
+            if (strongestUnopposedEnemyCard != null && strongestPlayerCard != null)
+            {
+                yield return MoveCardToSlot(strongestPlayerCard, strongestUnopposedEnemyCard.slot.opposingSlot);
+            }
+            else
+            {
+                PlayableCard cardToMove = Tools.SeededRandomElement(Singleton<BoardManager>.Instance.GetCards((PlayableCard x) => !x.HasAbility(Stalwart.ability) && !x.HasTrait(Trait.Giant)));
+                CardSlot slotToMoveTo = Tools.SeededRandomElement(cardToMove.OpponentCard ? emptyOpponentSlots : emptyPlayerSlots);
+                if (cardToMove != null && slotToMoveTo != null)
+                {
+                    yield return MoveCardToSlot(cardToMove, slotToMoveTo);
+                }
+            }
+
+        }
+        private IEnumerator MoveCardToSlot(PlayableCard card, CardSlot slot)
+        {
+            yield return Singleton<BoardManager>.Instance.AssignCardToSlot(card, slot, 0.1f, null, false);
+            yield break;
+        }
+        private bool CardCanKillCard(PlayableCard card1, PlayableCard card2)
+        {
+            return card1.NotDead() && (card1.Attack > card2.Health || card1.HasAbility(Ability.Deathtouch)) && (!card1.HasAbility(Ability.Flying) || card2.HasAbility(Ability.Reach));
         }
         private GameObject instanceTarget;
     }

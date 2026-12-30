@@ -17,7 +17,7 @@ namespace NevernamedsSigils
             AbilityInfo newSigil = SigilSetupUtility.MakeNewSigil("Entangle", "When [creature] perishes, its killer has their power reduced by half and rounded down for one turn.",
                       typeof(Entangle),
                       categories: new List<AbilityMetaCategory> { AbilityMetaCategory.Part1Rulebook, AbilityMetaCategory.Part1Modular, AbilityMetaCategory.GrimoraRulebook, AbilityMetaCategory.MagnificusRulebook, Plugin.Part2Modular, Plugin.GrimoraModChair2 },
-                      powerLevel: 2,
+                      powerLevel: 1,
                       stackable: false,
                       opponentUsable: true,
                       tex: Tools.LoadTex("NevernamedsSigils/Resources/Sigils/entangle.png"),

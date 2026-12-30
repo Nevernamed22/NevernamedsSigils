@@ -300,4 +300,14 @@ namespace NevernamedsSigils
             }
         }
     }
+
+    [HarmonyPatch(typeof(BoonsHandler), "HasBoonOfType")]
+    public class HasBoonPatch
+    {
+        [HarmonyPostfix]
+        public static void Postfix(BoonsHandler __instance, BoonData.Type boonType, ref bool __result)
+        {
+            if (boonType == BoonData.Type.TutorDraw && SigilTools.GetNumberOfSigilOnBoard(true, AllSeeing.ability) > 0) { __result = true; }
+        }
+    }
 }

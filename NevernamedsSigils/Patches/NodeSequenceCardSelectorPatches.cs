@@ -6,6 +6,7 @@ using System.Text;
 using System.Linq;
 using InscryptionAPI.Card;
 using GBC;
+using JetBrains.Annotations;
 
 namespace NevernamedsSigils
 {
@@ -98,8 +99,8 @@ namespace NevernamedsSigils
 
                 Dictionary<CardInfo, CardInfo> reordered = ReorderDictionary(overrideDictionary);
                 overrideDictionary = reordered;
-            }           
-            for(int i = 0; i < overrideDictionary.Count; i++)
+            }
+            for (int i = 0; i < overrideDictionary.Count; i++)
             {
                 __instance.requiredCards.Add(overrideDictionary.ElementAt(i).Key);
                 __instance.fusedCards.Add(overrideDictionary.ElementAt(i).Value);
@@ -107,9 +108,9 @@ namespace NevernamedsSigils
         }
         public static Dictionary<CardInfo, CardInfo> overrideDictionary = new Dictionary<CardInfo, CardInfo>();
         public static Dictionary<CardInfo, CardInfo> ReorderDictionary(Dictionary<CardInfo, CardInfo> toReorder)
-        {        
+        {
             Dictionary<CardInfo, CardInfo> toReturn = new Dictionary<CardInfo, CardInfo>();
-            while(toReorder.Count > 0)
+            while (toReorder.Count > 0)
             {
                 int indexToRemove = UnityEngine.Random.Range(0, toReorder.Count);
                 KeyValuePair<CardInfo, CardInfo> keyval = toReorder.ElementAt(indexToRemove);
@@ -117,6 +118,101 @@ namespace NevernamedsSigils
                 toReorder.Remove(keyval.Key);
             }
             return toReturn;
+        }
+    }
+
+
+    [HarmonyPatch(typeof(DuplicateMergeSequencer), "GetDuplicateCardChoices")] //Mycologists Get Duplicate Cards
+    public class MycoDupeList
+    {
+        [HarmonyPostfix]
+        public static void Postfix(ref List<CardChoice> __result)
+        {
+            var list = __result;
+
+            for (int i = list.Count - 1; i >= 0; i--)
+            {
+                if (list[i] != null && list[i].CardInfo != null && list[i].CardInfo.GetExtendedProperty("MycologistDuplicateCardOverride") != null)
+                {
+                    string cardid = list[i].CardInfo.GetExtendedProperty("MycologistDuplicateCardOverride");
+                    list.RemoveAt(i);
+                    CardInfo inf = CardLoader.GetCardByName("Geck");
+                    if (cardid == "!RANDOMANIMALDEATHCARD") { inf = CustomDeathcardPortrait.CompletelyRandomAnimalDeathcard(UnityEngine.Random.Range(5, 9), UnityEngine.Random.value <= 0.25f ? 0 : 1); }
+                    else { inf = CardLoader.GetCardByName(cardid); }
+
+                    list.Add(new CardChoice()
+                    {
+                        CardInfo = inf
+                    });
+                }
+            }
+
+            __result = list;
+        }
+    }
+
+    [HarmonyPatch(typeof(DuplicateMergeSequencer), "MergeCards")] //Mycologists Merge Cards
+    public class MycoMergeCards
+    {
+        [HarmonyPrefix]
+        public static bool Postfix(CardInfo card1, CardInfo card2, ref CardInfo __result)
+        {
+            if (card1.GetExtendedProperty("MycologistMergedCardOverride") != null)
+            {
+                CardInfo mergedCard = CardLoader.GetCardByName(card1.GetExtendedProperty("MycologistMergedCardOverride"));
+
+                CardModificationInfo newCardMods = new CardModificationInfo
+                {
+                    fromDuplicateMerge = true,
+                    DecalIds =
+                    {
+                        AlternatingBloodDecal.GetBloodDecalId(),
+                        "decal_fungus",
+                        "decal_stitches"
+                    }
+                };
+
+                foreach (CardModificationInfo cardMod in card1.mods)
+                {
+                    newCardMods.attackAdjustment += cardMod.attackAdjustment;
+                    newCardMods.healthAdjustment += cardMod.healthAdjustment;
+                    foreach (Ability ab in cardMod.abilities)
+                    {
+                        if (!mergedCard.HasAbility(ab) && ((newCardMods.abilities.Count + mergedCard.abilities.Count) < 4)) { newCardMods.abilities.Add(ab); }
+                    }
+                    newCardMods.abilities.AddRange(cardMod.abilities);
+                    if (cardMod.fromCardMerge) { newCardMods.fromCardMerge = true; }
+                }
+                foreach (CardModificationInfo cardMod in card2.mods)
+                {
+                    newCardMods.attackAdjustment += cardMod.attackAdjustment;
+                    newCardMods.healthAdjustment += cardMod.healthAdjustment;
+                    foreach (Ability ab in cardMod.abilities)
+                    {
+                        if (!mergedCard.HasAbility(ab) && ((newCardMods.abilities.Count + mergedCard.abilities.Count) < 4)) { newCardMods.abilities.Add(ab); }
+                    }
+                    newCardMods.abilities.AddRange(cardMod.abilities);
+                    if (cardMod.fromCardMerge) { newCardMods.fromCardMerge = true; }
+                }
+
+                mergedCard.mods.Add(newCardMods);
+
+                RunState.Run.playerDeck.RemoveCard(card1);
+                RunState.Run.playerDeck.RemoveCard(card2);
+                SaveManager.SaveFile.CurrentDeck.AddCard(mergedCard);
+                __result = mergedCard;
+                return false;
+            }
+
+            if (card1.GetExtendedProperty("MycologistMergedName") != null)
+            {
+                RunState.Run.playerDeck.ModifyCard(card1, new CardModificationInfo()
+                {
+                    nameReplacement = card1.GetExtendedProperty("MycologistMergedName"),
+                    nonCopyable = true,
+                });
+            }
+            return true;
         }
     }
 }

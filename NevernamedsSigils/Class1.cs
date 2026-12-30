@@ -38,6 +38,9 @@ namespace NevernamedsSigils
             NoBonesDecal = Tools.LoadTex("NevernamedsSigils/Resources/Other/preventbonesdecal.png");
 
             arachnophobiaMode = base.Config.Bind<bool>("General", "Arachnophobia Mode", false, "Replaces certain icons to resemble webs rather than spiders.");
+            geckIgnoresFairHand = base.Config.Bind<bool>("General", "Geck Ignores Fair Hand", false, "Gives Geck the 'ExcludeFromFairHand' extended property, preventing it from interfering with fairhand.");
+            ijiraqIgnoresFairHand = base.Config.Bind<bool>("General", "Ijiraq Ignores Fair Hand", false, "Gives Ijiraq the 'ExcludeFromFairHand' extended property, preventing it from interfering with fairhand.");
+            staticglitchIgnoresFairHand = base.Config.Bind<bool>("General", "STATIC!GLITCH Ignores Fair Hand", false, "Gives STATIC!GLITCH the 'ExcludeFromFairHand' extended property, preventing it from interfering with fairhand.");
 
 
             NevernamedsTribes.InitTribes();
@@ -378,6 +381,22 @@ namespace NevernamedsSigils
             DigDeep.Init();
             Reflexive.Init();
             Startled.Init();
+            MasterOfBone.Init();
+            Totemic.Init();
+            Sneaky.Init();
+            Foxhole.Init();
+            Hidden.Init();
+            VeryStinky.Init();
+            Warded.Init();
+            Repugnant.Init();
+            Poised.Init();
+            Infuriating.Init();
+            Bolstering.Init();
+            SwitchUp.Init();
+            AllSeeing.Init();
+            ArachnoidBrood.Init();
+            Verdant.Init();
+            Generosity.Init();
 
             //LATCH SIGILS
             WaterborneLatch.Init();
@@ -489,6 +508,7 @@ namespace NevernamedsSigils
             DrawnOut.Init();
             SanguineBond.Init();
             DamageScaling.Init();
+            BoundlessSlaughter.Init();
 
             demo.Init();
 
@@ -526,15 +546,19 @@ namespace NevernamedsSigils
                     if (card.decals == null) card.decals = new List<Texture>();
                     card.decals.Add(NoBonesDecal);
                 }
-                bool addArachnid = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.tribes.Contains(NevernamedsTribes.Arachnid)).Count > 0;
-                bool addCrustacean = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.tribes.Contains(NevernamedsTribes.Crustacean)).Count > 0;
-                bool addRodent = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.tribes.Contains(NevernamedsTribes.Rodent)).Count > 0;
+                bool addArachnid = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.tribes.Contains(NevernamedsTribes.Arachnid) && x.HasAnyOfCardMetaCategories(new CardMetaCategory[] { CardMetaCategory.ChoiceNode, CardMetaCategory.TraderOffer, CardMetaCategory.Rare})).Count > 0;
+                bool addCrustacean = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.tribes.Contains(NevernamedsTribes.Crustacean) && x.HasAnyOfCardMetaCategories(new CardMetaCategory[] { CardMetaCategory.ChoiceNode, CardMetaCategory.TraderOffer, CardMetaCategory.Rare })).Count > 0;
+                bool addRodent = ScriptableObjectLoader<CardInfo>.AllData.FindAll((CardInfo x) => x.tribes.Contains(NevernamedsTribes.Rodent) && x.HasAnyOfCardMetaCategories(new CardMetaCategory[] { CardMetaCategory.ChoiceNode, CardMetaCategory.TraderOffer, CardMetaCategory.Rare })).Count > 0;
                 foreach (CardInfo inf in cards)
                 {
                     if (toBeMadeArachnid.Contains(inf.name) && addArachnid) { inf.tribes.Add(NevernamedsTribes.Arachnid); }
                     if (toBeMadeCrustacean.Contains(inf.name) && addCrustacean) { inf.tribes.Add(NevernamedsTribes.Crustacean); }
                     if (toBeMadeRodent.Contains(inf.name) && addRodent) { inf.tribes.Add(NevernamedsTribes.Rodent); }
                     if (inf.GetExtendedProperty("SigilariumGemified") != null) { inf.Mods.Add(new CardModificationInfo() { gemify = true }); }
+
+                    if (Plugin.geckIgnoresFairHand.Value && inf.name == "Geck") { inf.SetExtendedProperty("ExcludeFromFairHand", "true"); }
+                    if (Plugin.ijiraqIgnoresFairHand.Value && inf.name == "Ijiraq") { inf.SetExtendedProperty("ExcludeFromFairHand", "true"); }
+                    if (Plugin.staticglitchIgnoresFairHand.Value && inf.name == "!STATIC!GLITCH") { inf.SetExtendedProperty("ExcludeFromFairHand", "true"); }
                 }
 
                 return cards;
@@ -580,6 +604,9 @@ namespace NevernamedsSigils
         public static List<CardInfo> mycoFusedCardAdded = new List<CardInfo>();
 
         internal static ConfigEntry<bool> arachnophobiaMode;
+        internal static ConfigEntry<bool> geckIgnoresFairHand;
+        internal static ConfigEntry<bool> ijiraqIgnoresFairHand;
+        internal static ConfigEntry<bool> staticglitchIgnoresFairHand;
 
         public static Texture2D NoBonesDecal;
         public static readonly AbilityMetaCategory GrimoraModChair1 = (AbilityMetaCategory)GuidManager.GetEnumValue<AbilityMetaCategory>("arackulele.inscryption.grimoramod", "ElectricChairLevel1");
